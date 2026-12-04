@@ -46,8 +46,11 @@ def _validate(form, errors):
 def index():
     from flask_login import current_user
 
-    services = Service.query.filter_by(status=True).order_by(Service.name.asc()).all()
     is_admin = current_user.is_authenticated and current_user.is_admin
+    query = Service.query
+    if not is_admin:
+        query = query.filter_by(status=True)
+    services = query.order_by(Service.name.asc()).all()
     return render_template("services/index.html", services=services, isAdmin=is_admin)
 
 

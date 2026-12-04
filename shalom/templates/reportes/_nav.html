@@ -1,0 +1,27 @@
+{% set path = request.path %}
+<div class="d-flex flex-wrap gap-2 mb-4">
+    <a class="btn btn-sm {{ 'btn-shalom-pink' if path == '/reportes' else 'btn-outline-pink' }}" href="/reportes">
+        <i class="bi bi-grid-1x2"></i> Todos los reportes
+    </a>
+    <a class="btn btn-sm {{ 'btn-shalom-pink' if path == '/reportes/usuarios' else 'btn-outline-pink' }}" href="/reportes/usuarios">
+        <i class="bi bi-people"></i> Usuarios
+    </a>
+    <a class="btn btn-sm {{ 'btn-shalom-pink' if path == '/reportes/citas' else 'btn-outline-pink' }}" href="/reportes/citas">
+        <i class="bi bi-calendar-check"></i> Citas
+    </a>
+    <a class="btn btn-sm {{ 'btn-shalom-pink' if path == '/reportes/ingresos' else 'btn-outline-pink' }}" href="/reportes/ingresos">
+        <i class="bi bi-cash-stack"></i> Ingresos
+    </a>
+    <a class="btn btn-sm {{ 'btn-shalom-pink' if path == '/reportes/servicios' else 'btn-outline-pink' }}" href="/reportes/servicios">
+        <i class="bi bi-stars"></i> Servicios
+    </a>
+    <a class="btn btn-sm {{ 'btn-shalom-pink' if path == '/reportes/especialistas' else 'btn-outline-pink' }}" href="/reportes/especialistas">
+        <i class="bi bi-person-heart"></i> Especialistas
+    </a>
+    <a class="btn btn-sm {{ 'btn-shalom-pink' if path == '/reportes/inventario' else 'btn-outline-pink' }}" href="/reportes/inventario">
+        <i class="bi bi-box-seam"></i> Inventario
+    </a>
+    <a class="btn btn-sm {{ 'btn-shalom-pink' if path == '/reportes/inventario-bajo' else 'btn-outline-pink' }}" href="/reportes/inventario-bajo">
+        <i class="bi bi-exclamation-triangle"></i> Inventario bajo
+    </a>
+</div>

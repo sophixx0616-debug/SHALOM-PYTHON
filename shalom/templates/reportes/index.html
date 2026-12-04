@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Reportes — SHALOM</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,500;0,600;0,700;1,400;1,500;1,600&family=Parisienne&family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link href="/css/shalom-reset.css" rel="stylesheet">
+    <link href="/css/app.css" rel="stylesheet">
+    <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+</head>
+<body>
+{% include 'layouts/navbar.html' %}
+<main>
+    {% include 'layouts/messages.html' %}
+    <div class="container-lg py-4">
+        <div class="d-flex flex-wrap justify-content-between align-items-center gap-3 mb-3">
+            <div>
+                <h2 class="section-title mb-1"><i class="bi bi-bar-chart-line"></i> Centro de Reportes</h2>
+                <p class="text-muted mb-0" style="font-size:.85rem;">
+                    Elige el reporte que deseas consultar en pantalla o descárgalo directamente en Excel (.xlsx).
+                </p>
+            </div>
+            <a class="btn btn-outline-secondary" href="/dashboard"><i class="bi bi-arrow-left"></i> Volver al panel</a>
+        </div>
+
+        {% include 'reportes/_nav.html' %}
+
+        {% set report_cards = [
+            {
+                'title': 'Reporte de Usuarios',
+                'desc': 'Listado completo de clientes y administradores con rol, contacto y citas registradas.',
+                'metric': totalUsuarios ~ ' usuario(s)',
+                'icon': 'bi-people-fill',
+                'view_url': '/reportes/usuarios',
+                'excel_url': '/reportes/usuarios/excel'
+            },
+            {
+                'title': 'Reporte de Citas',
+                'desc': 'Historial detallado de citas con cliente, servicio, especialista, fecha, hora y estado.',
+                'metric': totalCitas ~ ' cita(s)',
+                'icon': 'bi-calendar2-check-fill',
+                'view_url': '/reportes/citas',
+                'excel_url': '/reportes/citas/excel'
+            },
+            {
+                'title': 'Reporte de Ingresos',
+                'desc': 'Resumen financiero estimado basado en citas confirmadas y completadas.',
+                'metric': '$' ~ (totalIngresos|number),
+                'icon': 'bi-cash-stack',
+                'view_url': '/reportes/ingresos',
+                'excel_url': '/reportes/ingresos/excel'
+            },
+            {
+                'title': 'Reporte de Servicios',
+                'desc': 'Ranking de los servicios más solicitados por tus clientas.',
+                'metric': totalServicios ~ ' servicio(s)',
+                'icon': 'bi-stars',
+                'view_url': '/reportes/servicios',
+                'excel_url': '/reportes/servicios/excel'
+            },
+            {
+                'title': 'Reporte de Especialistas',
+                'desc': 'Distribución de citas asignadas por cada especialista del salón.',
+                'metric': totalEspecialistas ~ ' especialista(s)',
+                'icon': 'bi-person-hearts',
+                'view_url': '/reportes/especialistas',
+                'excel_url': '/reportes/especialistas/excel'
+            },
+            {
+                'title': 'Reporte de Inventario',
+                'desc': 'Catálogo completo de productos, marcas, categorías, precios y existencias.',
+                'metric': totalInventario ~ ' producto(s)',
+                'icon': 'bi-box-seam-fill',
+                'view_url': '/reportes/inventario',
+                'excel_url': '/reportes/inventario/excel'
+            },
+            {
+                'title': 'Reporte Inventario Bajo',
+                'desc': 'Productos en alerta con stock agotado o por debajo del mínimo configurado.',
+                'metric': totalInventarioBajo ~ ' en alerta',
+                'icon': 'bi-exclamation-triangle-fill',
+                'view_url': '/reportes/inventario-bajo',
+                'excel_url': '/reportes/inventario-bajo/excel'
+            }
+        ] %}
+
+        <div class="row g-4">
+            {% for item in report_cards %}
+            <div class="col-md-6 col-lg-4">
+                <div class="card dashboard-card h-100">
+                    <div class="card-body p-4 d-flex flex-column justify-content-between">
+                        <div>
+                            <div class="d-flex justify-content-between align-items-start gap-2 mb-3">
+                                <span class="d-inline-flex align-items-center justify-content-center rounded-circle"
+                                      style="width:46px;height:46px;background:var(--pink-pastel);color:var(--pink-dark);font-size:1.25rem;">
+                                    <i class="bi {{ item.icon }}"></i>
+                                </span>
+                                <span class="badge" style="background:var(--pink-pastel);color:var(--pink-dark);font-weight:600;padding:6px 12px;border-radius:999px;">
+                                    {{ item.metric }}
+                                </span>
+                            </div>
+                            <h4 class="section-title mb-2" style="font-size:1.25rem;">{{ item.title }}</h4>
+                            <p class="text-muted mb-4" style="font-size:.84rem;line-height:1.55;">{{ item.desc }}</p>
+                        </div>
+                        <div class="d-flex flex-wrap gap-2">
+                            <a class="btn btn-sm btn-shalom-pink flex-grow-1 justify-content-center" href="{{ item.view_url }}">
+                                <i class="bi bi-eye"></i> Ver reporte
+                            </a>
+                            <a class="btn btn-sm btn-outline-pink flex-grow-1 justify-content-center" href="{{ item.excel_url }}">
+                                <i class="bi bi-file-earmark-excel"></i> Excel
+                            </a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            {% endfor %}
+        </div>
+    </div>
+</main>
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+<script src="/js/app.js?v=2"></script>
+</body>
+</html>

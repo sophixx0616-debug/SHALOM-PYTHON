@@ -14,9 +14,16 @@
                 <li class="nav-item">
                     <a class="nav-link{% if path.startswith('/appointments') %} active{% endif %}" href="/appointments"><i class="bi bi-calendar2-heart-fill"></i> Citas</a>
                 </li>
+                {% if not is_admin %}
                 <li class="nav-item">
                     <a class="nav-link{% if path == '/mi-tarjeta' %} active{% endif %}" href="/mi-tarjeta"><i class="bi bi-person-vcard-fill"></i> Mi tarjeta</a>
                 </li>
+                {% endif %}
+                {% if is_admin %}
+                <li class="nav-item">
+                    <a class="nav-link{% if path.startswith('/fidelizacion') or path == '/mi-tarjeta' %} active{% endif %}" href="/fidelizacion"><i class="bi bi-award-fill"></i> Tarjeta de fidelidad</a>
+                </li>
+                {% endif %}
                 <li class="nav-item">
                     <a class="nav-link{% if path.startswith('/services') %} active{% endif %}" href="/services"><i class="bi bi-stars"></i> Servicios</a>
                 </li>
@@ -25,7 +32,7 @@
                 </li>
                 {% endif %}
                 {% if is_admin %}
-                {% set admin_section = path.startswith('/preentrevistas') or path.startswith('/fidelizacion') or path.startswith('/inventory') or path.startswith('/users') %}
+                {% set admin_section = path.startswith('/preentrevistas') or path.startswith('/fidelizacion') or path.startswith('/inventory') or path.startswith('/users') or path.startswith('/reportes') %}
                 <li class="nav-item dropdown">
                     <a class="nav-link dropdown-toggle{% if admin_section %} active{% endif %}" href="#" role="button" data-bs-toggle="dropdown" aria-expanded="false">
                         <i class="bi bi-sliders2"></i> Gestión
@@ -35,6 +42,7 @@
                         <li><a class="dropdown-item{% if path.startswith('/fidelizacion') %} active{% endif %}" href="/fidelizacion"><i class="bi bi-award-fill"></i> Fidelización</a></li>
                         <li><a class="dropdown-item{% if path.startswith('/inventory') %} active{% endif %}" href="/inventory"><i class="bi bi-box-seam-fill"></i> Inventario</a></li>
                         <li><a class="dropdown-item{% if path.startswith('/users') %} active{% endif %}" href="/users"><i class="bi bi-people-fill"></i> Usuarios</a></li>
+                        <li><a class="dropdown-item{% if path.startswith('/reportes') %} active{% endif %}" href="/reportes"><i class="bi bi-bar-chart-line-fill"></i> Reportes</a></li>
                     </ul>
                 </li>
                 {% endif %}

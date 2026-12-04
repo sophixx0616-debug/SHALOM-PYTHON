@@ -4,7 +4,8 @@ Ported from com.shalom.config.DataInitializer.
 """
 
 from .extensions import db
-from .models import Role, Service, Specialist, User
+from .models import Inventory, Role, Service, Specialist, User
+from .seed_inventory import INVENTORY_ITEMS
 from .seed_services import SERVICES
 
 ADMIN_EMAIL = "admin@shalom.com"
@@ -65,6 +66,10 @@ def seed_database():
     if Specialist.query.count() == 0:
         for item in SPECIALISTS:
             db.session.add(Specialist(**item))
+
+    if Inventory.query.count() == 0:
+        for item in INVENTORY_ITEMS:
+            db.session.add(Inventory(**item))
 
     db.session.commit()
 

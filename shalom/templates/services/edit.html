@@ -14,6 +14,7 @@
 <body>
 {% include 'layouts/navbar.html' %}
 <main>
+    {% include 'layouts/messages.html' %}
     <div class="container-lg py-4">
         <div class="card card-page p-4">
             <h3 class="section-title">Editar Servicio</h3>
@@ -40,6 +41,27 @@
                     <input type="number" id="duration" name="duration" min="1" max="480" step="1" class="form-control {{ 'is-invalid' if errors.get('duration') else '' }}" required
                            value="{{ form.get('duration', service.duration or '') }}">
                     {% if errors.get('duration') %}<div class="invalid-feedback d-block">{{ errors.get('duration') }}</div>{% endif %}
+                </div>
+                <div class="mb-3">
+                    <label class="form-label" for="category">Categoría (opcional)</label>
+                    {% set cat = form.get('category') if form.get('category') is not none else (service.category or '') %}
+                    {% set known_cats = ['Cabello', 'Color', 'Tratamientos capilares', 'Extensiones', 'Uñas', 'Facial', 'Depilación', 'Cejas y pestañas', 'Maquillaje'] %}
+                    <select class="form-select {{ 'is-invalid' if errors.get('category') else '' }}" id="category" name="category">
+                        <option value="">Sin categoría</option>
+                        {% for option in known_cats %}
+                        <option value="{{ option }}" {{ 'selected' if cat == option else '' }}>{{ option }}</option>
+                        {% endfor %}
+                        {% if cat and cat not in known_cats %}
+                        <option value="{{ cat }}" selected>{{ cat }}</option>
+                        {% endif %}
+                    </select>
+                    {% if errors.get('category') %}<div class="invalid-feedback d-block">{{ errors.get('category') }}</div>{% endif %}
+                </div>
+                <div class="mb-3">
+                    <label class="form-label" for="image">Ruta o URL de imagen (opcional)</label>
+                    <input type="text" id="image" name="image" class="form-control {{ 'is-invalid' if errors.get('image') else '' }}" maxlength="500"
+                           placeholder="/img/servicios/ejemplo.jpg" value="{{ form.get('image') if form.get('image') is not none else (service.image or '') }}">
+                    {% if errors.get('image') %}<div class="invalid-feedback d-block">{{ errors.get('image') }}</div>{% endif %}
                 </div>
                 <div class="mb-3 form-check">
                     <input type="checkbox" class="form-check-input" name="status" id="status" {{ 'checked' if form.get('status', service.status) else '' }}>

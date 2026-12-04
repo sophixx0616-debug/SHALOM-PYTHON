@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Reporte de Usuarios — SHALOM</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,500;0,600;0,700;1,400;1,500;1,600&family=Parisienne&family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link href="/css/shalom-reset.css" rel="stylesheet">
+    <link href="/css/app.css" rel="stylesheet">
+    <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+</head>
+<body>
+{% include 'layouts/navbar.html' %}
+<main>
+    <div class="container-lg py-4">
+        <div class="d-flex flex-wrap justify-content-between align-items-center gap-3 mb-3">
+            <h2 class="section-title mb-0"><i class="bi bi-people"></i> Reporte de Usuarios</h2>
+            <div class="d-flex flex-wrap gap-2">
+                <a href="/reportes/usuarios/excel" class="btn btn-shalom-pink">
+                    <i class="bi bi-file-earmark-excel"></i> Descargar Excel
+                </a>
+                <a class="btn btn-outline-secondary" href="/reportes"><i class="bi bi-arrow-left"></i> Volver</a>
+            </div>
+        </div>
+
+        {% include 'reportes/_nav.html' %}
+
+        <div class="appointments-card">
+            <div class="table-responsive">
+                <table class="table align-middle" id="tablaUsuarios">
+                    <thead>
+                        <tr>
+                            <th>Nombre</th>
+                            <th>Correo</th>
+                            <th>Teléfono</th>
+                            <th>Rol</th>
+                            <th>Estado</th>
+                            <th>Citas</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        {% for u in usuarios %}
+                        <tr>
+                            <td><strong>{{ u.full_name }}</strong></td>
+                            <td>{{ u.email }}</td>
+                            <td>{{ u.phone if u.phone else '—' }}</td>
+                            <td>{{ u.role.name if u.role else '—' }}</td>
+                            <td>
+                                {% if u.enabled %}
+                                <span class="badge-confirmada">Activo</span>
+                                {% else %}
+                                <span class="badge-cancelada">Inactivo</span>
+                                {% endif %}
+                            </td>
+                            <td>{{ u.appointments|length }}</td>
+                        </tr>
+                        {% endfor %}
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </div>
+</main>
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+<script src="/js/app.js?v=2"></script>
+</body>
+</html>

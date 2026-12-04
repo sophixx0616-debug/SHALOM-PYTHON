@@ -32,6 +32,8 @@ def _client_or_404(user_id):
 @bp.route("/mi-tarjeta")
 @login_required
 def show():
+    if current_user.is_admin:
+        return redirect("/fidelizacion")
     card = _get_or_create(current_user)
     return render_template(
         "loyalty/show.html",

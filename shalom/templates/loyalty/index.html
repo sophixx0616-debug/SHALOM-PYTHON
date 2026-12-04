@@ -3,7 +3,7 @@
 <head>
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
-    <title>Fidelización — SHALOM</title>
+    <title>Tarjetas de fidelidad — SHALOM</title>
     <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
     <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" rel="stylesheet">
     <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,500;0,600;0,700;1,400;1,500;1,600&family=Parisienne&family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
@@ -18,9 +18,9 @@
     <div class="container-lg py-4">
         <div class="d-flex flex-wrap justify-content-between align-items-end gap-3 mb-4">
             <div>
-                <h2 class="section-title mb-1"><i class="bi bi-award"></i> Fidelización</h2>
+                <h2 class="section-title mb-1"><i class="bi bi-award"></i> Tarjetas de fidelidad</h2>
                 <p class="text-muted mb-0" style="font-size:.85rem;">
-                    Los sellos se validan al confirmar o completar una cita. Aquí puedes
+                    Consulta la tarjeta de cada cliente. Los sellos se validan al confirmar o completar una cita, y aquí puedes
                     agregar, quitar o canjear premios.
                 </p>
             </div>
@@ -43,13 +43,16 @@
             </div>
         </div>
         <div class="appointments-card">
+            <div class="mb-3">
+                <input type="search" id="loyaltyClientSearch" class="form-control" placeholder="Buscar cliente por nombre o correo...">
+            </div>
             <div class="table-responsive">
                 <table class="table align-middle">
-                    <thead><tr><th>Cliente</th><th>Progreso</th><th>Sellos</th><th>Servicios gratis</th><th>Acciones</th></tr></thead>
+                    <thead><tr><th>Cliente</th><th>Progreso</th><th>Sellos (Tarjeta)</th><th>Servicios gratis</th><th>Acciones</th></tr></thead>
                     <tbody>
-                        {% for card in cards %}<tr>
+                        {% for card in cards %}<tr class="loyalty-client-row" data-client="{{ ((card.user.name or '') ~ ' ' ~ (card.user.last_name or '') ~ ' ' ~ (card.user.email or ''))|lower if card.user != none else '' }}">
                             <td>
-                                <strong>{{ (card.user.name) if (card.user != none) else ('—') }}</strong>
+                                <strong>{{ (card.user.full_name) if (card.user != none) else ('—') }}</strong>
                                 {% if card.user != none %}<div class="text-muted" style="font-size:.75rem;">{{ card.user.email }}</div>{% endif %}
                             </td>
                             <td style="min-width:150px;">
@@ -60,7 +63,15 @@
                                 </div>
                                 <span class="text-muted" style="font-size:.72rem;">{{ card.progress_pct }}%</span>
                             </td>
-                            <td><strong>{{ card.stamps }}</strong> / 9</td>
+                            <td>
+                                <div class="d-flex align-items-center gap-1 mb-1" aria-label="{{ card.stamps }} de 9 sellos">
+                                    {% for i in range(1, 10) %}
+                                    <i class="bi {{ 'bi-heart-fill' if i <= card.stamps else 'bi-heart' }}"
+                                       style="font-size:.8rem;color:{{ 'var(--fuchsia)' if i <= card.stamps else '#dcb9c7' }};"></i>
+                                    {% endfor %}
+                                </div>
+                                <strong>{{ card.stamps }}</strong> / 9
+                            </td>
                             <td>
                                 {% if card.available_rewards > 0 %}
                                 <span class="badge" style="background:#e7f7ee;color:#1f7a4d;">{{ card.available_rewards }} disponible(s)</span>
@@ -108,7 +119,21 @@
     </div>
 </main>
 <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
-<script src="/js/app.js"></script>
+<script src="/js/app.js?v=2"></script>
 <script src="/js/shalom-confirm.js"></script>
+<script>
+document.addEventListener('DOMContentLoaded', function () {
+    var input = document.getElementById('loyaltyClientSearch');
+    if (!input) return;
+    var rows = document.querySelectorAll('.loyalty-client-row');
+    input.addEventListener('input', function () {
+        var q = (input.value || '').trim().toLowerCase();
+        rows.forEach(function (row) {
+            var text = row.dataset.client || '';
+            row.style.display = (!q || text.indexOf(q) !== -1) ? '' : 'none';
+        });
+    });
+});
+</script>
 </body>
 </html>

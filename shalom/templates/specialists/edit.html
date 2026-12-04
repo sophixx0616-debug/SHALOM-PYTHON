@@ -33,6 +33,11 @@
                            title="Solo letras, espacios, apóstrofos y guiones">
                     {% if errors.get('specialty') %}<div class="invalid-feedback d-block">{{ errors.get('specialty') }}</div>{% endif %}
                 </div>
+                <div class="mb-3">
+                    <label class="form-label" for="description">Descripción (opcional)</label>
+                    <textarea id="description" name="description" rows="3" maxlength="1000" class="form-control {{ 'is-invalid' if errors.get('description') else '' }}">{{ form.get('description') if form.get('description') is not none else (specialist.description or '') }}</textarea>
+                    {% if errors.get('description') %}<div class="invalid-feedback d-block">{{ errors.get('description') }}</div>{% endif %}
+                </div>
                 <div class="d-flex gap-2">
                     <button type="submit" class="btn btn-shalom-primary">Guardar</button>
                     <a href="/specialists" class="btn btn-outline-secondary">Cancelar</a>

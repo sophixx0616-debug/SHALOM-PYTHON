@@ -44,6 +44,12 @@ class User(UserMixin, db.Model):
         cascade="all, delete-orphan",
     )
     appointments = db.relationship("Appointment", back_populates="user")
+    notifications = db.relationship(
+        "Notification",
+        back_populates="user",
+        cascade="all, delete-orphan",
+        order_by="Notification.created_at.desc()",
+    )
 
     # -- password helpers -------------------------------------------------
     def set_password(self, raw_password):
@@ -243,3 +249,19 @@ class PreInterview(db.Model):
     created_at = db.Column(db.DateTime, nullable=False, default=datetime.now, index=True)
 
     user = db.relationship("User")
+
+
+class Notification(db.Model):
+    __tablename__ = "notifications"
+
+    id = db.Column(db.Integer, primary_key=True)
+    user_id = db.Column(db.Integer, db.ForeignKey("users.id"), nullable=False, index=True)
+    appointment_id = db.Column(db.Integer, db.ForeignKey("appointments.id"), nullable=True, index=True)
+    kind = db.Column(db.String(50), nullable=False, default="info")
+    title = db.Column(db.String(255), nullable=False)
+    message = db.Column(db.Text, nullable=False)
+    is_read = db.Column(db.Boolean, nullable=False, default=False)
+    created_at = db.Column(db.DateTime, nullable=False, default=datetime.now, index=True)
+
+    user = db.relationship("User", back_populates="notifications")
+    appointment = db.relationship("Appointment")

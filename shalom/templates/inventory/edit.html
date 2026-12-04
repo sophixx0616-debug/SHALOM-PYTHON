@@ -45,14 +45,15 @@
                 <div class="mb-3">
                     <label class="form-label" for="category">Categoría</label>
                     {% set cat = form.get('category', item.category or '') %}
+                    {% set known_cats = ['Cabello', 'Color', 'Tratamientos capilares', 'Extensiones', 'Uñas', 'Facial', 'Depilación', 'Cejas y pestañas', 'Maquillaje', 'Cuidado', 'Manos', 'Suministros', 'Otros'] %}
                     <select class="form-select {{ 'is-invalid' if errors.get('category') else '' }}" id="category" name="category" required>
                         <option value="">Selecciona una categoría</option>
-                        <option value="Uñas" {{ 'selected' if cat == 'Uñas' else '' }}>Uñas</option>
-                        <option value="Cuidado" {{ 'selected' if cat == 'Cuidado' else '' }}>Cuidado</option>
-                        <option value="Facial" {{ 'selected' if cat == 'Facial' else '' }}>Facial</option>
-                        <option value="Manos" {{ 'selected' if cat == 'Manos' else '' }}>Manos</option>
-                        <option value="Suministros" {{ 'selected' if cat == 'Suministros' else '' }}>Suministros</option>
-                        <option value="Otros" {{ 'selected' if cat == 'Otros' else '' }}>Otros</option>
+                        {% for option in known_cats %}
+                        <option value="{{ option }}" {{ 'selected' if cat == option else '' }}>{{ option }}</option>
+                        {% endfor %}
+                        {% if cat and cat not in known_cats %}
+                        <option value="{{ cat }}" selected>{{ cat }}</option>
+                        {% endif %}
                     </select>
                     {% if errors.get('category') %}<div class="invalid-feedback d-block">{{ errors.get('category') }}</div>{% endif %}
                 </div>
@@ -66,6 +67,12 @@
                     <input type="number" id="price" name="price" step="0.01" min="0" max="9999999.99" class="form-control {{ 'is-invalid' if errors.get('price') else '' }}" required
                            value="{{ form.get('price', item.price) }}">
                     {% if errors.get('price') %}<div class="invalid-feedback d-block">{{ errors.get('price') }}</div>{% endif %}
+                </div>
+                <div class="mb-3">
+                    <label class="form-label" for="image">Ruta o URL de imagen (opcional)</label>
+                    <input type="text" id="image" name="image" class="form-control {{ 'is-invalid' if errors.get('image') else '' }}" maxlength="500"
+                           placeholder="/img/esmalte.jpg" value="{{ form.get('image') if form.get('image') is not none else (item.image or '') }}">
+                    {% if errors.get('image') %}<div class="invalid-feedback d-block">{{ errors.get('image') }}</div>{% endif %}
                 </div>
                 <div class="d-flex gap-2">
                     <button type="submit" class="btn btn-shalom-primary">Guardar</button>
