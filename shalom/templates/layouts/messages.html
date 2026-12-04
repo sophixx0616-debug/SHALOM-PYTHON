@@ -1,24 +1,52 @@
 {% set flashed = get_flashed_messages(with_categories=true) %}
 {% if flashed %}
     {% for category, message in flashed %}
-        {% if category == 'error' %}
-        <div class="alert alert-danger alert-dismissible fade show mt-3" role="alert" id="flash-error">
+        {% set is_error = category == 'error' %}
+        <div class="alert {% if is_error %}alert-danger{% else %}alert-success{% endif %} alert-dismissible fade show mt-3 d-none flash-message"
+             role="alert" data-flash-category="{{ 'error' if is_error else 'success' }}">
             <span>{{ message }}</span>
-            <button type="button" class="btn-close" data-bs-dismiss="alert"></button>
+            <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Cerrar"></button>
         </div>
-        {% else %}
-        <div class="alert alert-success alert-dismissible fade show mt-3" role="alert" id="flash-success">
-            <span>{{ message }}</span>
-            <button type="button" class="btn-close" data-bs-dismiss="alert"></button>
-        </div>
-        {% endif %}
     {% endfor %}
     <script>
     document.addEventListener('DOMContentLoaded', function() {
-        var success = document.getElementById('flash-success');
-        var error = document.getElementById('flash-error');
-        if (success) Swal.fire({ icon: 'success', title: '¡Éxito!', text: success.textContent.trim(), timer: 2500, showConfirmButton: false, customClass: { popup: 'shalom-swal' } });
-        if (error) Swal.fire({ icon: 'error', title: '¡Error!', text: error.textContent.trim(), timer: 3000, showConfirmButton: false, customClass: { popup: 'shalom-swal' } });
+        var messages = document.querySelectorAll('.flash-message');
+        if (!messages.length) return;
+
+        // Si SweetAlert no está disponible, mostramos el aviso normal.
+        if (!window.Swal || typeof window.Swal.fire !== 'function') {
+            messages.forEach(function (item) { item.classList.remove('d-none'); });
+            return;
+        }
+
+        var successTexts = [];
+        var errorTexts = [];
+        messages.forEach(function (item) {
+            var text = item.querySelector('span') ? item.querySelector('span').textContent.trim() : item.textContent.trim();
+            if (!text) return;
+            if (item.dataset.flashCategory === 'error') {
+                errorTexts.push(text);
+            } else {
+                successTexts.push(text);
+            }
+        });
+
+        var allTexts = errorTexts.concat(successTexts);
+        if (!allTexts.length) return;
+
+        var hasError = errorTexts.length > 0;
+        window.Swal.fire({
+            icon: hasError ? 'error' : 'success',
+            title: hasError ? '¡Error!' : '¡Éxito!',
+            text: allTexts.join(' · '),
+            timer: hasError ? 3800 : 2800,
+            showConfirmButton: false,
+            customClass: {
+                popup: 'shalom-swal',
+                title: 'shalom-swal-title',
+                htmlContainer: 'shalom-swal-text'
+            }
+        });
     });
     </script>
 {% endif %}
