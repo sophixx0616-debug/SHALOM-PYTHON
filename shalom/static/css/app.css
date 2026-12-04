@@ -58,13 +58,15 @@ main.py-4 { padding-top: 1.5rem !important; padding-bottom: 2.5rem !important; }
     background: rgba(255,255,255,.92);
     backdrop-filter: blur(14px);
     box-shadow: 0 4px 24px rgba(201,54,108,.08);
+    border-radius: 0 0 30px 30px;
     padding: 10px 0;
 }
 .shalom-nav .navbar-brand {
-    font-family: var(--font-script);
+    font-family: var(--font-serif);
     font-size: 1.9rem;
     color: var(--fuchsia);
-    font-weight: 500;
+    font-weight: 700;
+    letter-spacing: .14em;
     display: flex;
     align-items: center;
     gap: 8px;
@@ -399,8 +401,11 @@ main.py-4 { padding-top: 1.5rem !important; padding-bottom: 2.5rem !important; }
 
 /* ============ FOOTER ============ */
 .footer { background: linear-gradient(135deg, var(--pink-dark), #a82856); color: rgba(255,255,255,.9); padding: 40px 0 22px; }
-.footer .brand { color: #fff; font-family: var(--font-logo); font-size: 1.8rem; font-weight: 700; letter-spacing: .12em; }
+.footer .brand { color: #fff; font-family: var(--font-logo); font-size: 1.8rem; font-weight: 700; letter-spacing: .12em; display: flex; flex-direction: column; line-height: 1; text-decoration: none; }
 .footer .brand small { font-family: var(--font-body); font-size: .5rem; letter-spacing: .3em; color: var(--pink-light); display: block; }
+/* Misma jerarquía que el área de cliente: Playfair para la marca y Parisienne para el subtítulo. */
+.footer .brand-name { color: #fff; font-family: var(--font-serif); font-size: 2rem; font-weight: 700; letter-spacing: .14em; display: block; margin-bottom: 4px; }
+.footer .brand-sub { font-family: var(--font-script); font-size: 1.2rem; color: var(--pink-light); }
 .footer p, .footer a { color: rgba(255,255,255,.82); font-size: .8rem; }
 .footer a { text-decoration: none; }
 .footer a:hover { color: #fff; }
@@ -485,6 +490,97 @@ main.py-4 { padding-top: 1.5rem !important; padding-bottom: 2.5rem !important; }
     border-radius: var(--radius);
     box-shadow: var(--shadow-soft);
     padding: 22px;
+}
+
+/* Validación de sellos — Fidelización */
+.loyalty-rule-card {
+    display: flex;
+    align-items: center;
+    gap: 18px;
+    padding: 20px 24px;
+    background: linear-gradient(120deg, #FFFFFF 0%, var(--pink-pastel) 100%);
+    border: 1px solid var(--pink-light);
+    border-radius: var(--radius);
+    box-shadow: var(--shadow-soft);
+    position: relative;
+    overflow: hidden;
+}
+.loyalty-rule-card::after {
+    content: '';
+    position: absolute;
+    right: -42px;
+    top: -58px;
+    width: 160px;
+    height: 160px;
+    border-radius: 50%;
+    border: 2px dashed rgba(201, 54, 108, .16);
+    pointer-events: none;
+}
+.loyalty-rule-icon {
+    flex: 0 0 auto;
+    width: 54px;
+    height: 54px;
+    border-radius: 50%;
+    background: linear-gradient(135deg, var(--fuchsia), var(--pink));
+    color: #FFFFFF;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1.45rem;
+    box-shadow: 0 8px 18px rgba(233, 79, 135, .3);
+}
+.loyalty-rule-copy {
+    flex: 1 1 280px;
+    min-width: 0;
+    position: relative;
+    z-index: 1;
+}
+.loyalty-rule-eyebrow {
+    display: inline-block;
+    color: var(--fuchsia);
+    font-size: .68rem;
+    font-weight: 600;
+    letter-spacing: .14em;
+    text-transform: uppercase;
+}
+.loyalty-rule-copy h3 {
+    margin: 2px 0 3px;
+    font-family: var(--font-serif);
+    color: var(--pink-dark);
+    font-size: 1.25rem;
+    font-weight: 600;
+}
+.loyalty-rule-copy p {
+    margin: 0;
+    color: var(--text-sec);
+    font-size: .82rem;
+    line-height: 1.6;
+}
+.loyalty-rule-pills {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: flex-end;
+    gap: 8px;
+    position: relative;
+    z-index: 1;
+}
+.loyalty-rule-pills span {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    padding: 7px 13px;
+    border-radius: 999px;
+    background: rgba(255, 255, 255, .88);
+    border: 1px solid var(--pink-light);
+    color: var(--pink-dark);
+    font-size: .72rem;
+    font-weight: 600;
+    white-space: nowrap;
+}
+.loyalty-rule-pills i { color: var(--fuchsia); }
+@media (max-width: 991px) {
+    .loyalty-rule-card { flex-wrap: wrap; align-items: flex-start; }
+    .loyalty-rule-pills { justify-content: flex-start; width: 100%; }
 }
 .badge-confirmada, .badge-cancelada {
     display: inline-block;
@@ -1008,4 +1104,18 @@ main.py-4 { padding-top: 1.5rem !important; padding-bottom: 2.5rem !important; }
 }
 @media (prefers-reduced-motion: reduce) {
     *, *::before, *::after { animation-duration: .01ms !important; animation-iteration-count: 1 !important; transition-duration: .01ms !important; }
+}
+
+/* ---------- ENTRADA SUAVE (mismo lenguaje que el área de cliente) ---------- */
+@keyframes shalomSoftIn {
+    from { opacity: 0; translate: 0 14px; }
+    to   { opacity: 1; translate: 0 0; }
+}
+.section-title,
+.appointments-card,
+.dashboard-card,
+.card-page,
+.data-card,
+.empty-state {
+    animation: shalomSoftIn .55s cubic-bezier(.22, 1, .36, 1) both;
 }

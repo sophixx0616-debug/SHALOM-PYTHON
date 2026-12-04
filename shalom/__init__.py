@@ -59,6 +59,16 @@ def create_app(test_config=None):
     app.jinja_env.filters["time_es"] = format_time_es
     app.jinja_env.filters["temporal"] = format_temporal_es
 
+    def static_asset_exists(path):
+        """True when a static asset declared in the DB really exists on disk."""
+        if not path:
+            return False
+        if "://" in path:
+            return True
+        return os.path.exists(os.path.join(app.static_folder, path.lstrip("/")))
+
+    app.jinja_env.globals["static_asset_exists"] = static_asset_exists
+
     @app.context_processor
     def inject_globals():
         return {
@@ -67,6 +77,10 @@ def create_app(test_config=None):
             "now": datetime.now(),
             "current_user": current_user,
             "is_admin": bool(getattr(current_user, "is_authenticated", False) and current_user.is_admin),
+            # Defaults so shared partials (e.g. the footer) never fail when a
+            # view does not provide salon contact/social data.
+            "social_links": {},
+            "salon_contact": {},
         }
 
     # -- blueprints -------------------------------------------------------

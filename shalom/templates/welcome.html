@@ -61,6 +61,34 @@ img{max-width:100%}
 .navbar-toggler{border:none;color:var(--pink-dark);font-size:1.5rem;background:var(--bg-sec);border-radius:12px}
 .navbar-toggler:focus{box-shadow:none}
 
+/* ==================== NOTIFICACIONES ==================== */
+.t-bell .nav-icon{transition:.3s}
+.t-bell .nav-icon:hover,.t-bell .nav-icon.show{background:var(--pink-pastel);transform:translateY(-1px)}
+.t-bell .nav-icon:hover i{animation:bellPulse .7s ease}
+@keyframes bellPulse{0%,100%{transform:rotate(0)}15%,45%{transform:rotate(-9deg)}30%,60%{transform:rotate(9deg)}}
+.notif-menu{width:min(372px,calc(100vw - 28px));padding:0;margin-top:14px;border:1px solid var(--line);border-radius:22px;box-shadow:var(--shadow);overflow:hidden;background:#fff}
+.notif-menu.show{animation:notifIn .32s ease both}
+@keyframes notifIn{from{opacity:0;transform:translateY(-10px) scale(.98)}to{opacity:1;transform:none}}
+.notif-head{position:relative;padding:17px 20px 14px;border-bottom:1px solid var(--line);background:linear-gradient(135deg,var(--pink-pastel),#fff 72%)}
+.notif-head .notif-script{display:block;font-family:'Parisienne',cursive;font-size:1.45rem;line-height:1;color:var(--pink)}
+.notif-head strong{display:block;margin-top:2px;font-family:'Playfair Display',serif;font-size:1.18rem;color:var(--pink-dark)}
+.notif-head small{display:block;margin-top:4px;color:var(--text-sec);font-size:.71rem;font-weight:400}
+.notif-list{display:flex;flex-direction:column;gap:10px;max-height:min(62vh,370px);overflow-y:auto;padding:12px}
+.notif-item{position:relative;display:flex;align-items:flex-start;gap:12px;padding:12px 13px;border:1px solid var(--line);border-radius:16px;background:linear-gradient(120deg,#fff,var(--bg-main));text-decoration:none;transition:.28s}
+.notif-item:hover{transform:translateY(-2px);border-color:var(--pink-light);background:#fff;box-shadow:var(--shadow-soft)}
+.notif-item .notif-icon{width:42px;height:42px;min-width:42px;border-radius:50%;display:flex;align-items:center;justify-content:center;color:#fff;font-size:1.05rem;box-shadow:0 6px 14px rgba(201,54,108,.18)}
+.notif-item > div{flex:1;min-width:0}
+.notif-item.christmas .notif-icon{background:linear-gradient(135deg,var(--fuchsia),#F7B267)}
+.notif-item.graduation .notif-icon{background:linear-gradient(135deg,#B98A2F,#E8C766)}
+.notif-item h6{margin:0 0 2px;font-family:'Playfair Display',serif;font-size:.93rem;font-weight:600;color:var(--pink-dark)}
+.notif-item p{margin:0;color:var(--text-sec);font-size:.73rem;line-height:1.5;font-weight:300}
+.notif-item .notif-pill{display:inline-block;margin-top:6px;padding:3px 9px;border-radius:999px;background:var(--bg-sec);color:var(--fuchsia);font-size:.6rem;font-weight:600;letter-spacing:.05em;text-transform:uppercase}
+.notif-item.graduation .notif-pill{background:#FBF3DC;color:#A2761F}
+.notif-dot{position:absolute;top:12px;right:12px;width:7px;height:7px;border-radius:50%;background:var(--fuchsia);box-shadow:0 0 0 3px rgba(233,79,135,.14)}
+.notif-foot{padding:11px 14px 14px;border-top:1px solid var(--line);background:#fff;text-align:center}
+.notif-foot a{display:inline-flex;align-items:center;gap:6px;font-size:.76rem;font-weight:600;color:var(--fuchsia)}
+.notif-foot a:hover{gap:9px;color:var(--pink-dark)}
+
 /* ==================== HERO ==================== */
 .hero{position:relative;background:linear-gradient(120deg,var(--bg-main) 0%,var(--bg-sec) 55%,var(--pink-pastel) 100%);padding:90px 0 90px;overflow:hidden}
 .hero:before{content:'';position:absolute;right:-160px;top:-160px;width:520px;height:520px;border-radius:50%;background:radial-gradient(circle,rgba(245,138,175,.18),transparent 65%)}
@@ -122,7 +150,7 @@ img{max-width:100%}
 .service-photo{height:185px;overflow:hidden;position:relative}
 .service-photo img{width:100%;height:100%;object-fit:cover;transition:.5s ease}
 .service-card:hover .service-photo img{transform:scale(1.08)}
-.service-icon{position:absolute;bottom:-26px;left:50%;transform:translateX(-50%);width:54px;height:54px;border-radius:50%;background:linear-gradient(135deg,var(--fuchsia),var(--pink));color:#fff;display:flex;align-items:center;justify-content:center;font-size:1.25rem;border:4px solid #fff;box-shadow:0 6px 16px rgba(233,79,135,.3);z-index:2}
+.service-icon{position:absolute;top:158px;left:50%;transform:translateX(-50%);width:54px;height:54px;border-radius:50%;background:linear-gradient(135deg,var(--fuchsia),var(--pink));color:#fff;display:flex;align-items:center;justify-content:center;font-size:1.25rem;border:4px solid #fff;box-shadow:0 6px 16px rgba(233,79,135,.3);z-index:2}
 .service-body{padding:38px 20px 22px;text-align:center}
 .service-body h3{font-family:'Playfair Display',serif;font-size:1.4rem;font-weight:600;margin-bottom:8px}
 .service-body p{color:var(--text-sec);font-size:.8rem;line-height:1.7;font-weight:300;margin-bottom:14px}
@@ -267,8 +295,35 @@ img{max-width:100%}
     </div>
     <div class="nav-tools">
       <a class="nav-icon t-nav-icon" href="#servicios" aria-label="Buscar"><i class="bi bi-search"></i></a>
-      <div class="position-relative t-bell">
-        <button class="nav-icon" type="button" aria-label="Notificaciones"><i class="bi bi-bell"></i><span class="badge">3</span></button>
+      <div class="position-relative t-bell dropdown">
+        <button class="nav-icon" type="button" data-bs-toggle="dropdown" data-bs-auto-close="outside" aria-expanded="false" aria-label="Ver notificaciones y promociones"><i class="bi bi-bell"></i><span class="badge">2</span></button>
+        <div class="dropdown-menu dropdown-menu-end notif-menu">
+          <div class="notif-head">
+            <span class="notif-script">Novedades</span>
+            <strong>Promociones SHALOM</strong>
+            <small><i class="bi bi-snow2 me-1"></i> Temporada navideña y graduaciones</small>
+          </div>
+          <div class="notif-list">
+            <a class="notif-item christmas" href="#promociones">
+              <span class="notif-icon"><i class="bi bi-snow2"></i></span>
+              <div>
+                <h6>Navidad SHALOM</h6>
+                <p>Ritual navideño con 20% de descuento en peinado, maquillaje y uñas.</p>
+                <span class="notif-pill">Promo de temporada</span>
+              </div>
+              <span class="notif-dot"></span>
+            </a>
+            <a class="notif-item graduation" href="#promociones">
+              <span class="notif-icon"><i class="bi bi-mortarboard-fill"></i></span>
+              <div>
+                <h6>Combo Graduación</h6>
+                <p>Peinado, maquillaje y manicura para tu gran día. Reserva con anticipación.</p>
+                <span class="notif-pill">Nuevo</span>
+              </div>
+            </a>
+          </div>
+          <div class="notif-foot"><a href="#promociones">Ver todas las promociones <i class="bi bi-arrow-right"></i></a></div>
+        </div>
       </div>
       {% if current_user.is_authenticated %}<div>
         <button class="nav-avatar" type="button">
@@ -277,8 +332,11 @@ img{max-width:100%}
           <i class="bi bi-chevron-down chev"></i>
         </button>
       </div>{% endif %}
-      <a class="nav-cta d-none d-sm-inline-flex" sec:authorize="isAuthenticated()" href="{{ '/appointments/create' }}"><i class="bi bi-calendar-heart"></i> Reservar cita</a>
-      <a class="nav-cta d-none d-sm-inline-flex" sec:authorize="!isAuthenticated()" href="{{ '/login' }}"><i class="bi bi-calendar-heart"></i> Reservar cita</a>
+      {% if current_user.is_authenticated %}
+      <a class="nav-cta d-none d-sm-inline-flex" href="{{ '/dashboard' }}"><i class="bi bi-grid"></i> Mi panel</a>
+      {% else %}
+      <a class="nav-cta d-none d-sm-inline-flex" href="{{ '/login' }}"><i class="bi bi-box-arrow-in-right"></i> Iniciar sesión</a>
+      {% endif %}
     </div>
   </div>
 </nav>
@@ -328,8 +386,11 @@ img{max-width:100%}
           <p class="hero-welcome">Beauty Salon</p>
           <p class="hero-text">Realza tu belleza, siéntete increíble. Un espacio pensado para ti, donde el cuidado, la elegancia y el bienestar se encuentran en cada detalle.</p>
           <div class="hero-buttons">
-            <a class="btn btn-primary-hero" sec:authorize="isAuthenticated()" href="{{ '/appointments/create' }}">Reservar cita <i class="bi bi-arrow-right"></i></a>
-            <a class="btn btn-primary-hero" sec:authorize="!isAuthenticated()" href="{{ '/login' }}">Reservar cita <i class="bi bi-arrow-right"></i></a>
+            {% if current_user.is_authenticated %}
+            <a class="btn btn-primary-hero" href="{{ '/appointments/create' }}">Reservar cita <i class="bi bi-arrow-right"></i></a>
+            {% else %}
+            <a class="btn btn-primary-hero" href="{{ '/login' }}">Reservar cita <i class="bi bi-arrow-right"></i></a>
+            {% endif %}
             <a class="btn btn-outline-hero" href="#servicios">Conoce nuestros servicios <i class="bi bi-arrow-right"></i></a>
           </div>
         </div>
@@ -460,11 +521,11 @@ img{max-width:100%}
       <img class="promo-img" src="/img/manicure.jpg" alt="Paquetes especiales de belleza">
       <i class="bi bi-ribbon promo-bow"></i>
       <div class="promotion-copy">
-        <span class="promo-badge"><i class="bi bi-flower2 me-1"></i> Oferta especial</span>
-        <p class="promo-script">Tu momento</p>
-        <h2>ES AHORA</h2>
-        <p class="promo-sub">Regálate paquetes especiales pensados para consentirte y salir brillando. Combina tus servicios favoritos.</p>
-        <a class="btn btn-primary-hero" href="#contacto"><i class="bi bi-gift-fill"></i> Ver promociones <i class="bi bi-arrow-right"></i></a>
+        <span class="promo-badge"><i class="bi bi-snow2 me-1"></i> Promociones de temporada</span>
+        <p class="promo-script">Navidad y graduaciones</p>
+        <h2>CELEBRA CON SHALOM</h2>
+        <p class="promo-sub">Ritual navideño con 20% de descuento y combo de graduación con peinado, maquillaje y manicura. Reserva tu cupo y brilla en tu gran día.</p>
+        <a class="btn btn-primary-hero" href="#contacto"><i class="bi bi-gift-fill"></i> Reservar promoción <i class="bi bi-arrow-right"></i></a>
       </div>
     </div>
   </div>
@@ -485,7 +546,7 @@ img{max-width:100%}
             <li><i class="bi bi-check-circle-fill"></i> Ambiente seguro, higiénico y relajante</li>
             <li><i class="bi bi-check-circle-fill"></i> Todos los servicios de belleza en un solo lugar</li>
           </ul>
-          <a class="btn btn-primary-hero" href="#contacto">Agenda tu cita <i class="bi bi-arrow-right"></i></a>
+          <a class="btn btn-primary-hero" href="#galeria"><i class="bi bi-images"></i> Ver nuestra galería</a>
         </div>
       </div>
       <div class="col-lg-6">
@@ -509,12 +570,14 @@ img{max-width:100%}
       <p>Conoce algunos de nuestros resultados y deja que hablen por nosotros.</p>
     </div>
     <div class="gallery-grid fade-up">
-      <div class="gallery-item"><img src="/img/uñas1.jpg" alt="Diseño de uñas"><div class="gallery-overlay"><span>Uñas</span></div></div>
-      <div class="gallery-item"><img src="/img/uñas2.jpg" alt="Manicure"><div class="gallery-overlay"><span>Manicure</span></div></div>
-      <div class="gallery-item"><img src="/img/pedicure.jpg" alt="Pedicure"><div class="gallery-overlay"><span>Pedicure</span></div></div>
-      <div class="gallery-item"><img src="/img/diseñoamanoalzada.jpg" alt="Diseño a mano alzada"><div class="gallery-overlay"><span>Diseño</span></div></div>
-      <div class="gallery-item"><img src="/img/uñasacrilicas.jpg" alt="Uñas acrílicas"><div class="gallery-overlay"><span>Acrílicas</span></div></div>
-      <div class="gallery-item"><img src="/img/esmalte.jpg" alt="Esmaltado"><div class="gallery-overlay"><span>Esmaltado</span></div></div>
+      <div class="gallery-item"><img src="/img/servicios/corte-cabello-dama.jpg" alt="Corte de cabello" loading="lazy"><div class="gallery-overlay"><span>Cabello</span></div></div>
+      <div class="gallery-item"><img src="/img/servicios/balayage.jpg" alt="Balayage" loading="lazy"><div class="gallery-overlay"><span>Color</span></div></div>
+      <div class="gallery-item"><img src="/img/servicios/manicura-rusa.jpg" alt="Manicura rusa" loading="lazy"><div class="gallery-overlay"><span>Uñas</span></div></div>
+      <div class="gallery-item"><img src="/img/categorias/facial.jpg" alt="Tratamiento facial" loading="lazy"><div class="gallery-overlay"><span>Facial</span></div></div>
+      <div class="gallery-item"><img src="/img/servicios/peinado-gala.jpg" alt="Peinado de gala" loading="lazy"><div class="gallery-overlay"><span>Peinados</span></div></div>
+      <div class="gallery-item"><img src="/img/categorias/mirada.jpg" alt="Mirada, pestañas y cejas" loading="lazy"><div class="gallery-overlay"><span>Mirada</span></div></div>
+      <div class="gallery-item"><img src="/img/servicios/unas-acrilicas-set.jpg" alt="Uñas acrílicas" loading="lazy"><div class="gallery-overlay"><span>Acrílicas</span></div></div>
+      <div class="gallery-item"><img src="/img/categorias/manos-pies.jpg" alt="Cuidado de manos y pies" loading="lazy"><div class="gallery-overlay"><span>Manos y pies</span></div></div>
     </div>
     <div class="btn-center fade-up">
       <a class="btn btn-outline-hero" href="#contacto">Ver galería completa <i class="bi bi-arrow-right"></i></a>
@@ -533,8 +596,11 @@ img{max-width:100%}
           <h2 class="mt-2 mb-3">Tu belleza tiene beneficios</h2>
           <p>Acumula <strong>9 sellos</strong> y obtén <strong>1 servicio gratis</strong>. Cada visita te acerca a una nueva recompensa SHALOM.</p>
           <div class="d-flex flex-wrap gap-2 mt-4">
-            <a class="btn btn-primary-hero" sec:authorize="isAuthenticated()" href="{{ '/mi-tarjeta' }}"><i class="bi bi-person-vcard"></i> Ver mi tarjeta</a>
-            <a class="btn btn-primary-hero" sec:authorize="!isAuthenticated()" href="{{ '/register' }}"><i class="bi bi-person-plus"></i> Crear mi cuenta</a>
+            {% if current_user.is_authenticated %}
+            <a class="btn btn-primary-hero" href="{{ '/mi-tarjeta' }}"><i class="bi bi-person-vcard"></i> Ver mi tarjeta</a>
+            {% else %}
+            <a class="btn btn-primary-hero" href="{{ '/register' }}"><i class="bi bi-person-plus"></i> Crear mi cuenta</a>
+            {% endif %}
             <button class="loyalty-flip-toggle" type="button" id="loyaltyFlipBtn"><i class="bi bi-arrow-repeat"></i> Voltear tarjeta</button>
           </div>
         </div>
@@ -605,8 +671,13 @@ img{max-width:100%}
       </div>
       <div class="col-6 col-lg-2">
         <div class="footer-title">Cuenta</div>
-        <a class="d-block mb-2" sec:authorize="!isAuthenticated()" href="{{ '/login' }}"><i class="bi bi-box-arrow-in-right me-1"></i>Iniciar sesión</a>
-        <a class="d-block mb-2" sec:authorize="!isAuthenticated()" href="{{ '/register' }}"><i class="bi bi-person-plus me-1"></i>Registrarse</a>
+        {% if current_user.is_authenticated %}
+        <a class="d-block mb-2" href="{{ '/dashboard' }}"><i class="bi bi-grid me-1"></i>Mi panel</a>
+        <a class="d-block mb-2" href="{{ '/profile' }}"><i class="bi bi-person-circle me-1"></i>Mi perfil</a>
+        {% else %}
+        <a class="d-block mb-2" href="{{ '/login' }}"><i class="bi bi-box-arrow-in-right me-1"></i>Iniciar sesión</a>
+        <a class="d-block mb-2" href="{{ '/register' }}"><i class="bi bi-person-plus me-1"></i>Registrarse</a>
+        {% endif %}
       </div>
       <div class="col-lg-3">
         <div class="footer-title">Síguenos</div>

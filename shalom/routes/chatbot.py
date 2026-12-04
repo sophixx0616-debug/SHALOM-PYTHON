@@ -1,13 +1,84 @@
 """Authenticated SHALOM assistant endpoint."""
 
+import re
+
 from flask import Blueprint, current_app, jsonify, request, session
 from flask_login import current_user, login_required
 
+from ..decorators import admin_required
 from ..extensions import db
 from ..models import PreInterview
+from ..utils import format_temporal_es
 
 
 bp = Blueprint("chatbot", __name__)
+
+# Señales que ayudan a ordenar las postulaciones cuando el administrador quiere
+# ver de un vistazo a las candidatas con perfiles más completos.
+POSITIVE_SIGNALS = (
+    "años", "experiencia", "clienta", "clientes", "uñas", "manicura", "pedicura",
+    "maquillaje", "cabello", "color", "corte", "tratamiento", "facial", "depilación",
+    "atención", "equipo", "ventas", "servicio", "puntual", "responsable",
+    "organizada", "amable", "creativa", "aprend", "certific", "curso", "técnica",
+)
+
+STATUS_WEIGHTS = {
+    "contactar": 8,
+    "pendiente": 0,
+    "no_seleccionado": -25,
+}
+
+
+def _word_count(text):
+    return len(re.findall(r"[\wÁÉÍÓÚÜÑáéíóúüñ]+", str(text or "")))
+
+
+def _application_score(application):
+    """Heurística transparente para destacar las postulaciones más completas."""
+    answers = application.answers or {}
+    experience = str(answers.get("experience") or "")
+    strengths = str(answers.get("strengths") or "")
+    motivation = str(answers.get("motivation") or "")
+    availability = str(answers.get("availability") or "")
+    position = str(answers.get("position") or "")
+
+    score = 20  # base por completar toda la pre-entrevista
+    score += min(20, round(_word_count(experience) * 1.2))
+    score += min(16, round(_word_count(strengths) * 1.1))
+    score += min(14, round(_word_count(motivation)))
+    score += 8 if _word_count(availability) >= 4 else 3
+    score += 6 if position else 0
+
+    combined = " ".join((experience, strengths, motivation, availability, position)).lower()
+    hits = sum(1 for signal in POSITIVE_SIGNALS if signal in combined)
+    score += min(12, hits * 2)
+    score += STATUS_WEIGHTS.get(application.status, 0)
+
+    return max(0, min(100, round(score)))
+
+
+def _candidate_summary(application):
+    answers = application.answers or {}
+    for key in ("strengths", "experience", "motivation"):
+        text = " ".join(str(answers.get(key) or "").split())
+        if text:
+            return text if len(text) <= 110 else text[:107].rstrip() + "…"
+    return "Pre-entrevista completa."
+
+
+def _serialize_application(application):
+    answers = application.answers or {}
+    return {
+        "id": application.id,
+        "name": application.applicant_name,
+        "email": application.applicant_email,
+        "phone": application.applicant_phone or "",
+        "position": str(answers.get("position") or "Sin puesto indicado"),
+        "status": application.status or "pendiente",
+        "created_at": format_temporal_es(application.created_at, "d MMM yyyy, h:mm a"),
+        "score": _application_score(application),
+        "summary": _candidate_summary(application),
+    }
 
 INTERVIEW_QUESTIONS = (
     ("position", "¿A qué puesto o especialidad te gustaría postularte?"),
@@ -69,11 +140,20 @@ def chat():
     try:
         from google import genai
 
+        system_instruction = SYSTEM_INSTRUCTION
+        if current_user.is_admin:
+            system_instruction += (
+                "\nEl usuario es administrador. Si pregunta por postulaciones, candidatas "
+                "o pre-entrevistas, no inventes nombres, cantidades ni resultados: indícale "
+                "que use los botones «Postulaciones» y «Mejores» del panel de reclutamiento "
+                "que aparece en este mismo chat."
+            )
+
         client = genai.Client(api_key=api_key)
         response = client.models.generate_content(
             model=current_app.config["GEMINI_MODEL"],
             contents=contents,
-            config={"system_instruction": SYSTEM_INSTRUCTION},
+            config={"system_instruction": system_instruction},
         )
         answer = (response.text or "").strip()
     except ImportError:
@@ -162,4 +242,21 @@ def pre_interview():
             "El administrador revisará tus respuestas y podrá contactarte para coordinar "
             "una entrevista presencial."
         ),
+    )
+
+
+@bp.get("/api/chatbot/applications")
+@admin_required
+def applications():
+    """Postulaciones recibidas y mejores candidatas para el panel del chat."""
+    items = PreInterview.query.order_by(PreInterview.created_at.desc()).all()
+    serialized = [_serialize_application(item) for item in items]
+    eligible = [item for item in serialized if item["status"] != "no_seleccionado"]
+    top = sorted(eligible, key=lambda item: (-item["score"], item["id"]))[:3]
+
+    return jsonify(
+        total=len(serialized),
+        pending=sum(1 for item in serialized if item["status"] == "pendiente"),
+        applications=serialized,
+        top=top,
     )

@@ -17,8 +17,8 @@
     document.addEventListener('DOMContentLoaded', function() {
         var success = document.getElementById('flash-success');
         var error = document.getElementById('flash-error');
-        if (success) Swal.fire({ icon: 'success', title: '¡Éxito!', text: success.textContent.trim(), timer: 2500, showConfirmButton: false });
-        if (error) Swal.fire({ icon: 'error', title: '¡Error!', text: error.textContent.trim(), timer: 3000, showConfirmButton: false });
+        if (success) Swal.fire({ icon: 'success', title: '¡Éxito!', text: success.textContent.trim(), timer: 2500, showConfirmButton: false, customClass: { popup: 'shalom-swal' } });
+        if (error) Swal.fire({ icon: 'error', title: '¡Error!', text: error.textContent.trim(), timer: 3000, showConfirmButton: false, customClass: { popup: 'shalom-swal' } });
     });
     </script>
 {% endif %}

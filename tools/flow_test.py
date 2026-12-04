@@ -351,6 +351,18 @@ def main():
                 stamps = card.stamps if card else None
             ok("loyalty stamp on confirm", stamps == 1, str(stamps))
 
+            admin.post(f"/appointments/{pending_id}/status", data={"status": "confirmada"}, follow_redirects=True)
+            with app.app_context():
+                card = LoyaltyCard.query.filter_by(user_id=pending_user).first()
+                stamps = card.stamps if card else None
+            ok("loyalty stamp is not duplicated", stamps == 1, str(stamps))
+
+            admin.post(f"/appointments/{pending_id}/status", data={"status": "cancelada"}, follow_redirects=True)
+            with app.app_context():
+                card = LoyaltyCard.query.filter_by(user_id=pending_user).first()
+                stamps = card.stamps if card else None
+            ok("cancelled appointment revokes stamp", stamps == 0, str(stamps))
+
     app_errors = len(FAILS)
     print("FAILURES:", app_errors)
     try:

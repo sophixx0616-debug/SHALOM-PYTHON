@@ -312,7 +312,8 @@
             align-items: center;
             gap: 14px;
             position: relative;
-            overflow: hidden;
+            z-index: 5;
+            overflow: visible;
         }
 
         .header-welcome-card::before {
@@ -320,8 +321,8 @@
             font-family: 'Font Awesome 6 Free';
             font-weight: 900;
             position: absolute;
-            top: -12px;
-            left: -6px;
+            top: 2px;
+            left: 2px;
             font-size: 3.4rem;
             color: var(--blush-3);
             opacity: 0.45;
@@ -517,10 +518,8 @@
             font-size: clamp(1.25rem, 1.7vw, 1.7rem);
             color: var(--text-dark);
             margin: 4px 0 4px 0;
-            line-height: 1;
-            white-space: nowrap;
-            overflow: hidden;
-            text-overflow: ellipsis;
+            line-height: 1.18;
+            overflow-wrap: anywhere;
         }
 
         .stat-bottom-trend {
@@ -531,10 +530,11 @@
             gap: 4px;
             color: var(--text-muted);
             font-family: 'Poppins', sans-serif;
-            white-space: nowrap;
+            line-height: 1.25;
         }
 
         .stat-bottom-trend i {
+            flex-shrink: 0;
             font-size: 0.6rem;
         }
 
@@ -582,7 +582,8 @@
             color: var(--text-dark);
             margin: 0;
             font-family: 'Playfair Display', serif;
-            white-space: nowrap;
+            line-height: 1.2;
+            overflow-wrap: anywhere;
         }
 
         .glass-card-title i {
@@ -765,10 +766,8 @@
             font-size: 0.68rem;
             color: var(--text-muted);
             margin: 0;
-            line-height: 1.1;
-            white-space: nowrap;
-            overflow: hidden;
-            text-overflow: ellipsis;
+            line-height: 1.25;
+            overflow-wrap: anywhere;
         }
 
         .subcard-val {
@@ -777,10 +776,8 @@
             font-size: clamp(1rem, 1.2vw, 1.15rem);
             color: var(--text-dark);
             margin: 2px 0;
-            line-height: 1.05;
-            white-space: nowrap;
-            overflow: hidden;
-            text-overflow: ellipsis;
+            line-height: 1.2;
+            overflow-wrap: anywhere;
         }
 
         .subcard-note {
@@ -790,10 +787,11 @@
             display: flex;
             align-items: center;
             gap: 3px;
-            white-space: nowrap;
+            line-height: 1.25;
         }
 
         .subcard-note i {
+            flex-shrink: 0;
             font-size: 0.58rem;
             color: var(--green);
         }
@@ -841,9 +839,8 @@
             font-weight: 600;
             color: var(--text-dark);
             margin-bottom: 3px;
-            white-space: nowrap;
-            overflow: hidden;
-            text-overflow: ellipsis;
+            line-height: 1.25;
+            overflow-wrap: anywhere;
             font-family: 'Poppins', sans-serif;
         }
 
@@ -997,8 +994,8 @@
             font-size: clamp(1.2rem, 1.4vw, 1.5rem);
             color: var(--rose);
             margin: 0;
-            line-height: 1.15;
-            white-space: nowrap;
+            line-height: 1.25;
+            overflow-wrap: anywhere;
         }
 
         .actions-butterfly-decor {
@@ -1083,6 +1080,17 @@
             }
         }
 
+        @media (max-width: 900px) {
+            .header-welcome-card {
+                flex-direction: column;
+                align-items: flex-start;
+            }
+
+            .header-capsules {
+                width: 100%;
+            }
+        }
+
         @media (max-width: 576px) {
             .stats-grid-container {
                 grid-template-columns: 1fr;
@@ -1091,14 +1099,27 @@
             .sales-subcards-row {
                 grid-template-columns: 1fr;
             }
+        }
 
-            .header-welcome-card {
-                flex-direction: column;
-                align-items: flex-start;
-            }
+        /* Entrada suave: mismo lenguaje que el resto del sitio */
+        @keyframes dashRise {
+            from { opacity: 0; translate: 0 14px; }
+            to   { opacity: 1; translate: 0 0; }
+        }
 
-            .header-capsules {
-                width: 100%;
+        .header-welcome-card,
+        .stat-card-custom,
+        .glass-card,
+        .action-card-tile,
+        .sales-subcard {
+            animation: dashRise .6s cubic-bezier(.22, 1, .36, 1) both;
+        }
+
+        @media (prefers-reduced-motion: reduce) {
+            *, *::before, *::after {
+                animation-duration: .01ms !important;
+                animation-iteration-count: 1 !important;
+                transition-duration: .01ms !important;
             }
         }
     </style>
@@ -1557,7 +1578,7 @@
                                             <img style="width: 24px; height: 24px; border-radius: 6px; object-fit: cover;"
                                                 onerror="this.src='/img/esmalte.jpg'" alt="Producto"
                                                 src="{{ (prod.image) if (prod.image != none) else ('/img/esmalte.jpg') }}">
-                                            <span class="fw-semibold text-truncate" style="max-width: 120px;">{{
+                                            <span class="fw-semibold" style="max-width: 150px; white-space: normal; line-height: 1.25; overflow-wrap: anywhere;">{{
                                                 prod.product_name }}</span>
                                         </div>
                                     </td>

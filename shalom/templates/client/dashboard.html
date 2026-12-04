@@ -130,7 +130,7 @@
                         <div class="stat-value">{{ card.stamps|string + ' de 9' }}</div>
                         <div class="stat-note">sellos acumulados en tu tarjeta</div>
                         <div class="progress-track mt-3">
-                            <div class="progress-fill" style="width:{{ card.stamps * 100 / 9 }}%;"></div>
+                            <div class="progress-fill" style="width:{{ card.progress_pct }}%;"></div>
                         </div>
                     </div>
                 </div>

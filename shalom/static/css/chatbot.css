@@ -1,59 +1,109 @@
+/* ==========================================================================
+   SHALOM BEAUTY SALON — ASISTENTE VIRTUAL
+   Misma paleta, tipografías y redondeos que app.css / shalom.css.
+   Playfair Display (título) · Parisienne (frase decorativa) · Poppins (texto).
+   ========================================================================== */
+
 .shalom-chat {
-    --chat-rose: #c9366c;
-    --chat-ink: #3f3540;
-    --chat-line: #f0d7e0;
+    --chat-rose: var(--fuchsia, #E94F87);
+    --chat-rose-deep: var(--pink-dark, #C9366C);
+    --chat-rose-soft: var(--pink, #F58AAF);
+    --chat-pastel: var(--pink-pastel, #FFE5EE);
+    --chat-soft: var(--bg-sec, #FFF0F5);
+    --chat-ink: var(--text-main, #3F3540);
+    --chat-muted: var(--text-sec, #6B5B68);
+    --chat-line: var(--line, #F3D9E3);
+    --chat-shadow: 0 24px 60px rgba(201, 54, 108, .24);
+    --chat-font-body: var(--font-body, 'Poppins', sans-serif);
+    --chat-font-serif: var(--font-serif, 'Playfair Display', serif);
+    --chat-font-script: var(--font-script, 'Parisienne', cursive);
     position: fixed;
     right: 24px;
     bottom: 24px;
     z-index: 1100;
     color: var(--chat-ink);
-    font-family: Poppins, sans-serif;
+    font-family: var(--chat-font-body);
 }
 
+/* ---------- Botón flotante ---------- */
 .shalom-chat__toggle {
-    display: flex;
+    display: inline-flex;
     align-items: center;
-    gap: 9px;
-    min-height: 52px;
-    padding: 0 19px;
+    gap: 10px;
+    min-height: 54px;
+    padding: 0 22px;
     border: 0;
-    border-radius: 28px;
-    background: var(--chat-rose);
-    box-shadow: 0 8px 24px #c9366c40;
+    border-radius: 999px;
+    background: linear-gradient(135deg, var(--chat-rose), var(--chat-rose-soft));
+    box-shadow: 0 10px 26px rgba(233, 79, 135, .4);
     color: #fff;
-    font: 600 .9rem Poppins, sans-serif;
+    font: 600 .9rem/1 var(--chat-font-body);
+    letter-spacing: .02em;
     cursor: pointer;
+    transition: transform .25s ease, box-shadow .25s ease;
+}
+
+.shalom-chat__toggle:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 16px 34px rgba(233, 79, 135, .5);
+}
+
+.shalom-chat__toggle:focus-visible {
+    outline: 3px solid rgba(233, 79, 135, .35);
+    outline-offset: 3px;
 }
 
 .shalom-chat__toggle i {
-    font-size: 1.1rem;
+    font-size: 1.15rem;
+    animation: chatWave 3.4s ease-in-out infinite;
 }
 
+.shalom-chat__toggle[aria-expanded="true"] i {
+    animation: none;
+}
+
+@keyframes chatWave {
+    0%, 86%, 100% { transform: rotate(0); }
+    90% { transform: rotate(-12deg); }
+    94% { transform: rotate(10deg); }
+}
+
+/* ---------- Panel ---------- */
 .shalom-chat__panel {
     position: absolute;
     right: 0;
-    bottom: 66px;
+    bottom: 70px;
     display: flex;
-    width: min(370px, calc(100vw - 32px));
-    height: min(500px, calc(100dvh - 112px));
+    width: min(378px, calc(100vw - 32px));
+    height: min(540px, calc(100dvh - 116px));
     flex-direction: column;
     overflow: hidden;
     border: 1px solid var(--chat-line);
-    border-radius: 12px;
+    border-radius: 24px;
     background: #fff;
-    box-shadow: 0 16px 48px #3f354026;
+    box-shadow: var(--chat-shadow);
+    transform-origin: bottom right;
+    animation: chatPanelIn .32s cubic-bezier(.22, 1, .36, 1) both;
 }
 
 .shalom-chat__panel[hidden] {
     display: none;
 }
 
+@keyframes chatPanelIn {
+    from { opacity: 0; transform: translateY(14px) scale(.96); }
+    to   { opacity: 1; transform: translateY(0) scale(1); }
+}
+
+/* ---------- Cabecera ---------- */
 .shalom-chat__header {
     display: flex;
     align-items: center;
     justify-content: space-between;
-    padding: 16px 18px;
-    background: #fff0f5;
+    gap: 12px;
+    padding: 18px 20px;
+    background: linear-gradient(135deg, var(--chat-pastel) 0%, #fff 100%);
+    border-bottom: 1px solid var(--chat-line);
 }
 
 .shalom-chat__header div {
@@ -62,53 +112,120 @@
 }
 
 .shalom-chat__header strong {
-    font-size: .95rem;
+    font-family: var(--chat-font-serif);
+    font-size: 1.15rem;
+    font-weight: 600;
+    letter-spacing: .01em;
+    color: var(--chat-rose-deep);
 }
 
 .shalom-chat__header span {
-    color: #6b5b68;
-    font-size: .75rem;
+    font-family: var(--chat-font-script);
+    font-size: 1.15rem;
+    line-height: 1.1;
+    color: var(--chat-rose);
 }
 
 .shalom-chat__close {
-    width: 34px;
-    height: 34px;
+    width: 36px;
+    height: 36px;
+    flex: 0 0 auto;
     border: 0;
     border-radius: 50%;
-    background: transparent;
-    color: var(--chat-ink);
+    background: rgba(255, 255, 255, .7);
+    color: var(--chat-rose-deep);
     font-size: 1.5rem;
+    line-height: 1;
     cursor: pointer;
+    transition: background .25s ease, transform .25s ease;
 }
 
+.shalom-chat__close:hover {
+    background: #fff;
+    transform: rotate(90deg);
+}
+
+/* ---------- Mensajes ---------- */
 .shalom-chat__messages {
     display: flex;
     flex: 1;
     flex-direction: column;
     gap: 10px;
     overflow-y: auto;
-    padding: 16px;
+    padding: 18px;
+    background:
+        radial-gradient(circle at 100% 0, rgba(255, 229, 238, .7), transparent 42%),
+        #fff;
+    scrollbar-width: thin;
+    scrollbar-color: var(--chat-pastel) transparent;
 }
 
+.shalom-chat__message {
+    width: fit-content;
+    max-width: 90%;
+    margin: 0;
+    padding: 10px 14px;
+    border: 1px solid rgba(243, 217, 227, .8);
+    border-radius: 18px 18px 18px 6px;
+    background: var(--chat-soft);
+    color: var(--chat-ink);
+    font-size: .84rem;
+    line-height: 1.55;
+    text-align: left;
+    word-break: normal;
+    overflow-wrap: anywhere;
+    white-space: pre-wrap;
+    animation: chatBubbleIn .3s cubic-bezier(.22, 1, .36, 1) both;
+}
+
+.shalom-chat__message--user {
+    align-self: flex-end;
+    border-color: transparent;
+    border-radius: 18px 18px 6px 18px;
+    background: linear-gradient(135deg, var(--chat-rose), var(--chat-rose-soft));
+    color: #fff;
+    box-shadow: 0 6px 16px rgba(233, 79, 135, .28);
+}
+
+.shalom-chat__message--error {
+    background: #FFF2F4;
+    border-color: #F3B7C3;
+    color: #A32637;
+}
+
+@keyframes chatBubbleIn {
+    from { opacity: 0; transform: translateY(8px) scale(.98); }
+    to   { opacity: 1; transform: translateY(0) scale(1); }
+}
+
+/* ---------- Acciones ---------- */
 .shalom-chat__actions {
     display: grid;
-    gap: 4px;
-    padding: 0 16px 12px;
+    gap: 6px;
+    padding: 0 18px 14px;
 }
 
 .shalom-chat__actions small {
-    color: #6b5b68;
-    font-size: .7rem;
+    color: var(--chat-muted);
+    font-size: .68rem;
+    line-height: 1.4;
 }
 
 .shalom-chat__interview-start {
-    padding: 8px 10px;
-    border: 1px solid var(--chat-line);
-    border-radius: 7px;
-    background: #fff0f5;
-    color: var(--chat-rose);
-    font: 500 .78rem Poppins, sans-serif;
+    padding: 9px 16px;
+    border: 1.5px solid var(--chat-rose-soft);
+    border-radius: 999px;
+    background: #fff;
+    color: var(--chat-rose-deep);
+    font: 600 .76rem var(--chat-font-body);
     cursor: pointer;
+    transition: background .25s ease, border-color .25s ease, transform .25s ease;
+}
+
+.shalom-chat__interview-start:hover:not(:disabled) {
+    background: var(--chat-soft);
+    border-color: var(--chat-rose);
+    transform: translateY(-1px);
 }
 
 .shalom-chat__interview-start:disabled {
@@ -116,55 +233,304 @@
     cursor: wait;
 }
 
-.shalom-chat__message {
-    width: fit-content;
-    max-width: 92%;
-    margin: 0;
-    padding: 10px 12px;
-    border-radius: 12px;
-    background: #fff0f5;
-    font-size: .83rem;
-    line-height: 1.5;
-    text-align: left;
-    word-break: normal;
-    overflow-wrap: anywhere;
-    white-space: pre-wrap;
+/* ---------- Panel de reclutamiento (administrador) ---------- */
+.shalom-chat__admin {
+    display: flex;
+    flex-direction: column;
+    min-height: 0;
+    border-bottom: 1px solid var(--chat-line);
+    background: #fff;
 }
 
-.shalom-chat__message--user {
-    align-self: flex-end;
+.shalom-chat__admin-head {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    padding: 10px 16px 8px;
+    background: linear-gradient(135deg, var(--chat-soft), #fff);
+}
+
+.shalom-chat__admin-head strong {
+    display: block;
+    color: var(--chat-rose-deep);
+    font-family: var(--chat-font-serif);
+    font-size: .95rem;
+    font-weight: 600;
+}
+
+.shalom-chat__admin-head span {
+    display: block;
+    color: var(--chat-muted);
+    font-size: .66rem;
+    line-height: 1.4;
+}
+
+.shalom-chat__admin-link {
+    flex: 0 0 auto;
+    padding: 5px 11px;
+    border: 1.5px solid var(--chat-rose-soft);
+    border-radius: 999px;
+    background: #fff;
+    color: var(--chat-rose-deep);
+    font-size: .66rem;
+    font-weight: 600;
+    text-decoration: none;
+    transition: background .2s ease, color .2s ease, border-color .2s ease;
+}
+
+.shalom-chat__admin-link:hover {
     background: var(--chat-rose);
+    border-color: transparent;
     color: #fff;
 }
 
-.shalom-chat__message--error {
+.shalom-chat__admin-actions {
+    display: flex;
+    gap: 6px;
+    padding: 0 16px 10px;
+    background: #fff;
+}
+
+.shalom-chat__admin-actions button {
+    flex: 1;
+    padding: 7px 10px;
+    border: 1.5px solid var(--chat-rose-soft);
+    border-radius: 999px;
+    background: #fff;
+    color: var(--chat-rose-deep);
+    font: 600 .68rem var(--chat-font-body);
+    cursor: pointer;
+    transition: background .2s ease, color .2s ease, border-color .2s ease;
+}
+
+.shalom-chat__admin-actions button:hover,
+.shalom-chat__admin-actions button.is-active {
+    background: linear-gradient(135deg, var(--chat-rose), var(--chat-rose-soft));
+    border-color: transparent;
+    color: #fff;
+}
+
+.shalom-chat__admin-results {
+    display: flex;
+    flex: 1;
+    min-height: 0;
+    flex-direction: column;
+}
+
+.shalom-chat__admin-results[hidden] {
+    display: none;
+}
+
+.shalom-chat__admin-results-head {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    padding: 10px 16px 4px;
+}
+
+.shalom-chat__admin-results-head strong {
+    color: var(--chat-rose-deep);
+    font-family: var(--chat-font-serif);
+    font-size: .82rem;
+    font-weight: 600;
+}
+
+.shalom-chat__admin-results-head button {
+    border: 0;
+    background: none;
+    color: var(--chat-rose);
+    font: 600 .66rem var(--chat-font-body);
+    cursor: pointer;
+    text-decoration: underline;
+}
+
+.shalom-chat__admin-list {
+    display: grid;
+    flex: 1;
+    min-height: 0;
+    gap: 9px;
+    overflow-y: auto;
+    padding: 6px 16px 14px;
+    scrollbar-width: thin;
+    scrollbar-color: var(--chat-pastel) transparent;
+}
+
+.shalom-chat__admin-empty {
+    margin: 0;
+    padding: 18px 4px;
+    color: var(--chat-muted);
+    font-size: .76rem;
+    line-height: 1.5;
+    text-align: center;
+}
+
+.shalom-chat__candidate {
+    display: grid;
+    gap: 5px;
+    padding: 10px 12px;
+    border: 1px solid var(--chat-line);
+    border-radius: 14px;
+    background: var(--chat-soft);
+}
+
+.shalom-chat__candidate--top {
+    border-color: var(--chat-rose-soft);
+    background: linear-gradient(135deg, #fff, var(--chat-pastel));
+}
+
+.shalom-chat__candidate-top {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+}
+
+.shalom-chat__candidate-name {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    color: var(--chat-ink);
+    font-size: .78rem;
+    font-weight: 600;
+    line-height: 1.3;
+}
+
+.shalom-chat__candidate-rank {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 18px;
+    height: 18px;
+    border-radius: 50%;
+    background: linear-gradient(135deg, var(--chat-rose), var(--chat-rose-soft));
+    color: #fff;
+    font-size: .62rem;
+    font-weight: 700;
+}
+
+.shalom-chat__candidate-score {
+    flex: 0 0 auto;
+    padding: 2px 8px;
+    border: 1px solid var(--chat-line);
+    border-radius: 999px;
+    background: #fff;
+    color: var(--chat-rose-deep);
+    font-size: .66rem;
+    font-weight: 700;
+}
+
+.shalom-chat__candidate-meta,
+.shalom-chat__candidate p {
+    margin: 0;
+    color: var(--chat-muted);
+    font-size: .68rem;
+    line-height: 1.45;
+}
+
+.shalom-chat__candidate-status {
+    color: var(--chat-rose-deep);
+    font-weight: 600;
+}
+
+.shalom-chat__candidate-status--contactar {
+    color: #1f7a4d;
+}
+
+.shalom-chat__candidate-status--no_seleccionado {
     color: #a32637;
 }
 
+.shalom-chat__candidate-bar {
+    height: 5px;
+    overflow: hidden;
+    border: 1px solid var(--chat-line);
+    border-radius: 999px;
+    background: #fff;
+}
+
+.shalom-chat__candidate-bar span {
+    display: block;
+    height: 100%;
+    border-radius: inherit;
+    background: linear-gradient(90deg, var(--chat-rose), var(--chat-rose-soft));
+}
+
+.shalom-chat__candidate-contact {
+    color: var(--chat-rose-deep) !important;
+    font-size: .66rem !important;
+    overflow-wrap: anywhere;
+}
+
+/* Al revisar reclutamiento, los resultados ocupan el panel del chat. */
+.shalom-chat__panel.is-reviewing .shalom-chat__messages,
+.shalom-chat__panel.is-reviewing > .shalom-chat__actions,
+.shalom-chat__panel.is-reviewing > .shalom-chat__form {
+    display: none;
+}
+
+.shalom-chat__panel.is-reviewing .shalom-chat__admin {
+    flex: 1;
+    min-height: 0;
+}
+
+.shalom-chat__panel.is-reviewing .shalom-chat__admin-results {
+    flex: 1;
+    min-height: 0;
+}
+
+/* ---------- Formulario ---------- */
 .shalom-chat__form {
     display: flex;
     gap: 8px;
-    padding: 12px;
+    padding: 12px 14px 14px;
     border-top: 1px solid var(--chat-line);
+    background: #fff;
 }
 
 .shalom-chat__form input {
     min-width: 0;
     flex: 1;
-    padding: 10px 12px;
-    border: 1px solid var(--chat-line);
-    border-radius: 7px;
+    padding: 11px 16px;
+    border: 1.5px solid var(--chat-line);
+    border-radius: 999px;
+    background: var(--chat-soft);
     color: var(--chat-ink);
-    font: 400 .82rem Poppins, sans-serif;
+    font: 400 .82rem var(--chat-font-body);
+    transition: border-color .25s ease, box-shadow .25s ease, background .25s ease;
+}
+
+.shalom-chat__form input:focus {
+    outline: none;
+    background: #fff;
+    border-color: var(--chat-rose-soft);
+    box-shadow: 0 0 0 .2rem rgba(245, 138, 175, .18);
+}
+
+.shalom-chat__form input::placeholder {
+    color: var(--chat-muted);
 }
 
 .shalom-chat__form button {
-    width: 42px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 44px;
+    height: 44px;
+    min-width: 44px;
     border: 0;
-    border-radius: 7px;
-    background: var(--chat-rose);
+    border-radius: 50%;
+    background: linear-gradient(135deg, var(--chat-rose), var(--chat-rose-soft));
     color: #fff;
+    box-shadow: 0 6px 16px rgba(233, 79, 135, .3);
     cursor: pointer;
+    transition: transform .25s ease, box-shadow .25s ease;
+}
+
+.shalom-chat__form button:hover:not(:disabled) {
+    transform: translateY(-2px) scale(1.04);
+    box-shadow: 0 10px 22px rgba(233, 79, 135, .4);
 }
 
 .shalom-chat__form button:disabled {
@@ -172,6 +538,7 @@
     cursor: wait;
 }
 
+/* ---------- Responsive ---------- */
 @media (max-width: 576px) {
     .shalom-chat {
         right: 16px;
@@ -181,7 +548,18 @@
     .shalom-chat__panel {
         position: fixed;
         right: 16px;
-        bottom: 78px;
-        height: min(500px, calc(100dvh - 100px));
+        bottom: 82px;
+        width: calc(100vw - 32px);
+        height: min(520px, calc(100dvh - 104px));
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .shalom-chat *,
+    .shalom-chat *::before,
+    .shalom-chat *::after {
+        animation-duration: .01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: .01ms !important;
     }
 }

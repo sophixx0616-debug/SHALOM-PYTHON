@@ -7,13 +7,44 @@
             </div>
             <button class="shalom-chat__close" type="button" aria-label="Cerrar chat">&times;</button>
         </header>
+        {% if isAdmin %}
+        <div class="shalom-chat__admin" data-admin-panel>
+            <div class="shalom-chat__admin-head">
+                <div>
+                    <strong>Reclutamiento</strong>
+                    <span data-admin-count>Postulaciones y mejores candidatas</span>
+                </div>
+                <a class="shalom-chat__admin-link" href="/preentrevistas">Ver todo</a>
+            </div>
+            <div class="shalom-chat__admin-actions" role="group" aria-label="Vistas de reclutamiento">
+                <button type="button" data-admin-view="top">Mejores candidatas</button>
+                <button type="button" data-admin-view="all">Postulaciones</button>
+            </div>
+            <div class="shalom-chat__admin-results" data-admin-results hidden>
+                <div class="shalom-chat__admin-results-head">
+                    <strong data-admin-title>Mejores candidatas</strong>
+                    <button type="button" data-admin-close>Volver al chat</button>
+                </div>
+                <div class="shalom-chat__admin-list" data-admin-list aria-live="polite"></div>
+            </div>
+        </div>
+        {% endif %}
         <div class="shalom-chat__messages" aria-live="polite" aria-relevant="additions">
+            {% if isAdmin %}
+            <p class="shalom-chat__message shalom-chat__message--assistant">¡Hola! Soy el asistente de SHALOM. Puedo
+                ayudarte con la plataforma y mostrarte las postulaciones recibidas.</p>
+            {% else %}
             <p class="shalom-chat__message shalom-chat__message--assistant">¡Hola! Soy el asistente de SHALOM. ¿Qué te
                 gustaría saber?</p>
+            {% endif %}
         </div>
         <div class="shalom-chat__actions">
+            {% if isAdmin %}
+            <small>Usa «Postulaciones» o «Mejores candidatas» para revisar el proceso de selección.</small>
+            {% else %}
             <button class="shalom-chat__interview-start" type="button">Iniciar pre-entrevista laboral</button>
             <small>El administrador recibirá tus respuestas y los datos de contacto de tu perfil.</small>
+            {% endif %}
         </div>
         <form class="shalom-chat__form">
             <label class="visually-hidden" for="shalom-chat-input">Escribe tu mensaje</label>

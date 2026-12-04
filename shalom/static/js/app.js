@@ -1,13 +1,4 @@
 document.addEventListener('DOMContentLoaded', function() {
-    var success = document.getElementById('flash-success');
-    var error = document.getElementById('flash-error');
-    if (success) {
-        Swal.fire({ icon: 'success', title: '¡Éxito!', text: success.textContent.trim(), timer: 2500, showConfirmButton: false });
-    }
-    if (error) {
-        Swal.fire({ icon: 'error', title: '¡Error!', text: error.textContent.trim(), timer: 3000, showConfirmButton: false });
-    }
-
     // Suaves animaciones de entrada (fade-in / slide-up) en páginas autenticadas
     var targets = document.querySelectorAll('.card, .dashboard-panel, .stat-card, .table, .alert');
     if (targets.length) {

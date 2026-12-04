@@ -72,6 +72,10 @@
                         <i class="bi bi-heart me-1" style="color:var(--fuchsia);"></i>
                         Solo te faltan <strong>{{ remainingStamps }}</strong> visitas para obtener tu servicio gratis.
                     </p>{% endif %}
+                    <p class="mt-2 mb-0" style="color:var(--text-sec);font-size:.76rem;font-weight:300;">
+                        <i class="bi bi-shield-check me-1" style="color:var(--fuchsia);"></i>
+                        Cada sello se valida una sola vez al confirmar tu cita.
+                    </p>
                     <a class="btn btn-primary-hero btn-sm-shalom mt-4" href="{{ '/appointments/create' }}">
                         <i class="bi bi-calendar-plus"></i> Agendar mi próxima visita
                     </a>
@@ -110,7 +114,7 @@
             <div class="reward-badge-icon"><i class="bi bi-award"></i></div>
             <div class="reward-title">GLOW GIRL</div>
             <div class="reward-sub">Nivel de fidelidad</div>
-            <div class="reward-amount">{{ (card.available_rewards|string + ' servicio(s) gratis') if (card.available_rewards > 0) else ('1 servicio gratis') }}</div>
+            <div class="reward-amount">{{ (card.available_rewards|string + ' servicio(s) gratis disponible(s)') if (card.available_rewards > 0) else ('1 servicio gratis al completar 9 sellos') }}</div>
             <p class="mt-3 mb-0" style="color:var(--text-sec);font-size:.82rem;font-weight:300;">
                 Sigue acumulando sellos para desbloquear más beneficios.
             </p>

@@ -6,7 +6,14 @@ from flask import Blueprint, redirect, render_template
 from flask_login import current_user, login_required
 
 from ..extensions import db
-from ..models import Appointment, Inventory, LoyaltyCard, Service, User
+from ..models import (
+    Appointment,
+    Inventory,
+    LoyaltyCard,
+    STAMPS_PER_REWARD,
+    Service,
+    User,
+)
 from ..utils import format_currency, format_date_es
 
 bp = Blueprint("dashboard", __name__)
@@ -162,7 +169,7 @@ def _client_dashboard(user):
         citasCompletadas=completadas,
         proximaCita=proxima_cita,
         card=card,
-        remainingStamps=max(0, 9 - card.stamps),
+        remainingStamps=max(0, STAMPS_PER_REWARD - card.stamps),
         visitas=completadas,
         servicios=Service.query.limit(6).all(),
     )

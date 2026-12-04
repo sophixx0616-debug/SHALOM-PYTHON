@@ -4,11 +4,39 @@ Ported from com.shalom.config.DataInitializer.
 """
 
 from .extensions import db
-from .models import Role, Service, User
+from .models import Role, Service, Specialist, User
 from .seed_services import SERVICES
 
 ADMIN_EMAIL = "admin@shalom.com"
 ADMIN_PASSWORD = "admin123"
+
+SPECIALISTS = [
+    {
+        "name": "Valentina Ríos",
+        "specialty": "Peluquería y Cabello",
+        "description": "Especialista en color, balayage y tratamientos capilares que devuelven el brillo natural a tu cabello.",
+    },
+    {
+        "name": "Camila Torres",
+        "specialty": "Estética Facial",
+        "description": "Cuida tu piel con limpiezas faciales, hidratación profunda y tratamientos personalizados.",
+    },
+    {
+        "name": "Isabella Gómez",
+        "specialty": "Cuidado de Manos y Pies",
+        "description": "Manicura, pedicura y nail art con acabados impecables y una atención delicada.",
+    },
+    {
+        "name": "Mariana López",
+        "specialty": "Mirada, Pestañas y Cejas",
+        "description": "Realza tu mirada con extensiones de pestañas, laminado y diseño de cejas.",
+    },
+    {
+        "name": "Daniela Herrera",
+        "specialty": "Maquillaje y Peinados",
+        "description": "Maquillaje social, novias y peinados pensados para cada ocasión especial.",
+    },
+]
 
 
 def seed_database():
@@ -33,6 +61,10 @@ def seed_database():
     if Service.query.count() == 0:
         for item in SERVICES:
             db.session.add(Service(**item))
+
+    if Specialist.query.count() == 0:
+        for item in SPECIALISTS:
+            db.session.add(Specialist(**item))
 
     db.session.commit()
 

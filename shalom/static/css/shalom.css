@@ -183,7 +183,7 @@ img{max-width:100%}
 .service-photo{height:220px;overflow:hidden;position:relative}
 .service-photo img{width:100%;height:100%;object-fit:cover;transition:.5s ease}
 .service-card:hover .service-photo img{transform:scale(1.08)}
-.service-icon{position:absolute;bottom:-26px;left:50%;transform:translateX(-50%);width:54px;height:54px;border-radius:50%;background:linear-gradient(135deg,var(--fuchsia),var(--pink));color:#fff;display:flex;align-items:center;justify-content:center;font-size:1.25rem;border:4px solid #fff;box-shadow:0 6px 16px rgba(233,79,135,.3);z-index:2}
+.service-icon{position:absolute;top:193px;left:50%;transform:translateX(-50%);width:54px;height:54px;border-radius:50%;background:linear-gradient(135deg,var(--fuchsia),var(--pink));color:#fff;display:flex;align-items:center;justify-content:center;font-size:1.25rem;border:4px solid #fff;box-shadow:0 6px 16px rgba(233,79,135,.3);z-index:2}
 .service-body{padding:38px 22px 22px;text-align:center}
 .service-body h3{font-family:var(--font-serif);font-size:1.4rem;font-weight:600;margin-bottom:6px}
 .service-body p{color:var(--text-sec);font-size:.82rem;line-height:1.7;font-weight:300;margin-bottom:10px}

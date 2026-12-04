@@ -86,6 +86,9 @@ def main():
         )
         ok("register accepts valid data", response.status_code == 302, response.status_code)
 
+        # The registration auto-logs the new client in, so close that session
+        # before signing in as the administrator.
+        client.post("/logout")
         login(client, "admin@shalom.com", "admin123")
 
         # Profile ----------------------------------------------------------

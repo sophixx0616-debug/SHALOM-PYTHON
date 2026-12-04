@@ -16,22 +16,91 @@
 <main>
     {% include 'layouts/messages.html' %}
     <div class="container-lg py-4">
-        <h2 class="section-title mb-4"><i class="bi bi-award"></i> Fidelización</h2>
+        <div class="d-flex flex-wrap justify-content-between align-items-end gap-3 mb-4">
+            <div>
+                <h2 class="section-title mb-1"><i class="bi bi-award"></i> Fidelización</h2>
+                <p class="text-muted mb-0" style="font-size:.85rem;">
+                    Los sellos se validan al confirmar o completar una cita. Aquí puedes
+                    agregar, quitar o canjear premios.
+                </p>
+            </div>
+            <span class="badge" style="background:var(--pink-pastel);color:var(--pink-dark);font-weight:600;">
+                {{ cards|length }} clienta(s)
+            </span>
+        </div>
+
+        <div class="loyalty-rule-card mb-4 fade-up">
+            <div class="loyalty-rule-icon"><i class="bi bi-patch-check-fill"></i></div>
+            <div class="loyalty-rule-copy">
+                <span class="loyalty-rule-eyebrow">Validación de sellos</span>
+                <h3>Una visita, un sello</h3>
+                <p>El sello se suma una sola vez al confirmar o completar una cita y se retira si la cita se cancela. Los premios se descuentan al canjearlos.</p>
+            </div>
+            <div class="loyalty-rule-pills">
+                <span><i class="bi bi-calendar2-check"></i> Cita confirmada</span>
+                <span><i class="bi bi-shield-check"></i> Sin duplicados</span>
+                <span><i class="bi bi-gift"></i> Canje validado</span>
+            </div>
+        </div>
         <div class="appointments-card">
             <div class="table-responsive">
-                <table class="table">
-                    <thead><tr><th>Cliente</th><th>Sellos</th><th>Servicios Gratuitos</th><th>Acciones</th></tr></thead>
+                <table class="table align-middle">
+                    <thead><tr><th>Cliente</th><th>Progreso</th><th>Sellos</th><th>Servicios gratis</th><th>Acciones</th></tr></thead>
                     <tbody>
                         {% for card in cards %}<tr>
-                            <td>{{ (card.user.name) if (card.user != none) else ('—') }}</td>
-                            <td>{{ card.stamps|string + ' / 9' }}</td>
-                            <td>{{ card.available_rewards }}</td>
                             <td>
-                                <form method="post" action="{{ '/fidelizacion/' ~ (card.user.id) ~ '/sello' }}">
-                                    <button class="btn btn-sm btn-shalom-pink"><i class="bi bi-stamp"></i> Agregar sello</button>
-                                </form>
+                                <strong>{{ (card.user.name) if (card.user != none) else ('—') }}</strong>
+                                {% if card.user != none %}<div class="text-muted" style="font-size:.75rem;">{{ card.user.email }}</div>{% endif %}
+                            </td>
+                            <td style="min-width:150px;">
+                                <div class="progress" style="height:8px;background:#f3e7ec;">
+                                    <div class="progress-bar" role="progressbar"
+                                         style="width:{{ card.progress_pct }}%;background:linear-gradient(90deg,var(--fuchsia),var(--pink));"
+                                         aria-valuenow="{{ card.progress_pct }}" aria-valuemin="0" aria-valuemax="100"></div>
+                                </div>
+                                <span class="text-muted" style="font-size:.72rem;">{{ card.progress_pct }}%</span>
+                            </td>
+                            <td><strong>{{ card.stamps }}</strong> / 9</td>
+                            <td>
+                                {% if card.available_rewards > 0 %}
+                                <span class="badge" style="background:#e7f7ee;color:#1f7a4d;">{{ card.available_rewards }} disponible(s)</span>
+                                {% else %}
+                                <span class="text-muted">0</span>
+                                {% endif %}
+                            </td>
+                            <td>
+                                <div class="d-flex flex-wrap gap-2">
+                                    <form method="post" action="{{ '/fidelizacion/' ~ (card.user.id) ~ '/sello' }}"
+                                          data-confirm-title="Agregar sello"
+                                          data-confirm-text="Se sumará un sello a la tarjeta de {{ card.user.name }}. La validación se registra al confirmar."
+                                          data-confirm-icon="question"
+                                          data-confirm-button="Sí, agregar">
+                                        <button class="btn btn-sm btn-shalom-pink"><i class="bi bi-stamp"></i> Agregar</button>
+                                    </form>
+                                    <form method="post" action="{{ '/fidelizacion/' ~ (card.user.id) ~ '/sello/quitar' }}"
+                                          data-confirm-title="Quitar sello o premio"
+                                          data-confirm-text="Se retirará el último sello o premio de la tarjeta de {{ card.user.name }}."
+                                          data-confirm-icon="warning"
+                                          data-confirm-button="Sí, quitar">
+                                        <button class="btn btn-sm btn-outline-secondary"
+                                                {% if card.stamps == 0 and card.available_rewards == 0 %}disabled{% endif %}>
+                                            <i class="bi bi-dash-circle"></i>
+                                            {{ 'Quitar premio' if card.stamps == 0 and card.available_rewards > 0 else 'Quitar' }}
+                                        </button>
+                                    </form>
+                                    {% if card.available_rewards > 0 %}
+                                    <form method="post" action="{{ '/fidelizacion/' ~ (card.user.id) ~ '/canjear' }}"
+                                          data-confirm-title="Canjear servicio gratis"
+                                          data-confirm-text="Se descontará un servicio gratis de la tarjeta de {{ card.user.name }}. Esta acción no se puede deshacer."
+                                          data-confirm-icon="warning"
+                                          data-confirm-button="Sí, canjear">
+                                        <button class="btn btn-sm btn-success"><i class="bi bi-gift"></i> Canjear premio</button>
+                                    </form>
+                                    {% endif %}
+                                </div>
                             </td>
                         </tr>{% endfor %}
+                        {% if not cards %}<tr><td colspan="5" class="text-center text-muted py-4">No hay clientas registradas.</td></tr>{% endif %}
                     </tbody>
                 </table>
             </div>
@@ -40,5 +109,6 @@
 </main>
 <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
 <script src="/js/app.js"></script>
+<script src="/js/shalom-confirm.js"></script>
 </body>
 </html>

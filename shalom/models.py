@@ -180,10 +180,42 @@ class LoyaltyCard(db.Model):
     user = db.relationship("User", back_populates="loyalty_card")
 
     def add_stamp(self):
+        """Add one stamp. A full card turns into a free service."""
+        if self.stamps is None or self.stamps < 0:
+            self.stamps = 0
+        if self.available_rewards is None or self.available_rewards < 0:
+            self.available_rewards = 0
+
         self.stamps += 1
         if self.stamps >= STAMPS_PER_REWARD:
             self.stamps = 0
             self.available_rewards += 1
+            return True
+        return False
+
+    def remove_stamp(self):
+        """Undo the last stamp, or the reward it generated."""
+        if self.stamps and self.stamps > 0:
+            self.stamps -= 1
+            return True
+        if self.available_rewards and self.available_rewards > 0:
+            self.available_rewards -= 1
+            self.stamps = STAMPS_PER_REWARD - 1
+            return True
+        return False
+
+    def redeem_reward(self):
+        """Validate the use of one free service."""
+        if self.available_rewards and self.available_rewards > 0:
+            self.available_rewards -= 1
+            return True
+        return False
+
+    @property
+    def progress_pct(self):
+        stamps = self.stamps or 0
+        stamps = max(0, min(stamps, STAMPS_PER_REWARD))
+        return round(stamps * 100.0 / STAMPS_PER_REWARD)
 
     def __repr__(self):
         return f"card(user={self.user_id}, stamps={self.stamps})"

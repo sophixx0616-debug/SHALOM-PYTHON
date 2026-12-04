@@ -13,10 +13,34 @@
         }
         var io = new IntersectionObserver(function (entries) {
             entries.forEach(function (e) {
-                if (e.isIntersecting) { e.target.classList.add('visible'); io.unobserve(e.target); }
+                // Reveal when visible, or when the user has already scrolled past it
+                // (fast scrolls can skip the intersection window entirely).
+                if (e.isIntersecting || e.boundingClientRect.top < 0) {
+                    e.target.classList.add('visible');
+                    io.unobserve(e.target);
+                }
             });
         }, { threshold: .12 });
         els.forEach(function (el) { io.observe(el); });
+
+        // Fallback for very fast scrolls: reveal anything already inside (or above)
+        // the viewport so content can never stay invisible.
+        var ticking = false;
+        var revealPassed = function () {
+            els.forEach(function (el) {
+                if (el.classList.contains('visible')) return;
+                var top = el.getBoundingClientRect().top;
+                if (top < window.innerHeight * .92) {
+                    el.classList.add('visible');
+                    io.unobserve(el);
+                }
+            });
+            ticking = false;
+        };
+        window.addEventListener('scroll', function () {
+            if (!ticking) { ticking = true; requestAnimationFrame(revealPassed); }
+        }, { passive: true });
+        window.addEventListener('load', revealPassed);
     })();
 
     // Gestor de pestañas: elementos con [data-tab-group] y botones [data-tab-target]

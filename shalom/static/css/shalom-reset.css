@@ -112,3 +112,128 @@ table {
     background: rgba(233, 79, 135, .2);
     color: #C9366C;
 }
+
+/* ==========================================================================
+   SWEETALERT2 — TEMA SHALOM
+   Diálogos de validación con la misma estética del sitio.
+   ========================================================================== */
+body .swal2-popup.shalom-swal {
+    width: min(440px, calc(100vw - 32px));
+    padding: 28px 26px 24px;
+    border: 1px solid #FFD0DF;
+    border-radius: 26px;
+    background: #FFFFFF;
+    box-shadow: 0 18px 40px rgba(201, 54, 108, .16);
+    font-family: var(--font-body);
+}
+
+body .shalom-swal .swal2-title {
+    padding: 6px 0 0;
+    color: #C9366C;
+    font-family: var(--font-serif);
+    font-size: 1.55rem;
+    font-weight: 600;
+    letter-spacing: .01em;
+}
+
+body .shalom-swal .swal2-html-container {
+    margin: 10px 0 0;
+    color: #6B5B68;
+    font-family: var(--font-body);
+    font-size: .9rem;
+    line-height: 1.65;
+}
+
+body .shalom-swal .swal2-icon {
+    width: 58px;
+    height: 58px;
+    margin: 6px auto 4px;
+    border-width: 2px;
+}
+
+body .shalom-swal .swal2-icon .swal2-icon-content {
+    font-size: 2rem;
+}
+
+body .shalom-swal .swal2-icon.swal2-question,
+body .shalom-swal .swal2-icon.swal2-warning {
+    border-color: #F58AAF;
+    color: #E94F87;
+}
+
+body .shalom-swal .swal2-actions {
+    margin-top: 18px;
+    gap: 8px;
+    flex-wrap: wrap;
+}
+
+body .shalom-swal .shalom-swal-confirm,
+body .shalom-swal .shalom-swal-cancel {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-width: 120px;
+    padding: 11px 20px;
+    border: 0;
+    border-radius: 999px;
+    font-family: var(--font-body);
+    font-size: .82rem;
+    font-weight: 600;
+    transition: .25s ease;
+}
+
+body .shalom-swal .shalom-swal-confirm {
+    color: #FFFFFF;
+    background: linear-gradient(135deg, #E94F87, #F58AAF);
+    box-shadow: 0 6px 18px rgba(233, 79, 135, .32);
+}
+
+body .shalom-swal .shalom-swal-confirm:hover {
+    background: #C9366C;
+    transform: translateY(-1px);
+}
+
+body .shalom-swal .shalom-swal-cancel {
+    color: #C9366C;
+    background: #FFF0F5;
+    border: 1.5px solid #FFD0DF;
+}
+
+body .shalom-swal .shalom-swal-cancel:hover {
+    background: #FFE5EE;
+    border-color: #F58AAF;
+}
+
+@media (max-width: 480px) {
+    body .shalom-swal .swal2-actions {
+        flex-direction: column-reverse;
+    }
+
+    body .shalom-swal .shalom-swal-confirm,
+    body .shalom-swal .shalom-swal-cancel {
+        width: 100%;
+    }
+}
+
+/* ==========================================================================
+   VALIDACIÓN DE FORMULARIOS — ESTILO SHALOM
+   Los mensajes de error comparten la paleta y tipografía del sitio.
+   ========================================================================== */
+.form-control.is-invalid,
+.form-select.is-invalid,
+.was-validated .form-control:invalid,
+.was-validated .form-select:invalid {
+    border-color: #E94F87 !important;
+    background-image: none;
+    box-shadow: 0 0 0 .2rem rgba(233, 79, 135, .12);
+}
+
+.invalid-feedback {
+    display: block;
+    margin: 6px 0 0 4px;
+    color: #C9366C;
+    font-family: var(--font-body);
+    font-size: .76rem;
+    font-weight: 500;
+    line-height: 1.45;
+}

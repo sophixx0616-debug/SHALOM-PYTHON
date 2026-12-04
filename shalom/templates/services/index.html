@@ -543,8 +543,11 @@
             <!-- CABELLO -->
 
             <button type="button"
-                    class="category-card-shalom active"
-                    data-category="Peluquería y Cabello"
+                    class="category-card-shalom"
+                    data-category="Cabello|Color|Tratamientos capilares|Extensiones"
+                    data-label="Peluquería y Cabello"
+                    data-title="CABELLO"
+                    data-description="Cortes, color, peinados y tratamientos capilares."
                     onclick="mostrarCategoria(this)">
 
                 <img src="/img/categorias/cabello.jpg"
@@ -571,7 +574,10 @@
 
             <button type="button"
                     class="category-card-shalom"
-                    data-category="Cuidado de Manos y Pies"
+                    data-category="Uñas"
+                    data-label="Cuidado de Manos y Pies"
+                    data-title="MANOS Y PIES"
+                    data-description="Manicura, pedicura y diseño de uñas."
                     onclick="mostrarCategoria(this)">
 
                 <img src="/img/categorias/manos-pies.jpg"
@@ -598,7 +604,10 @@
 
             <button type="button"
                     class="category-card-shalom"
-                    data-category="Estética Facial"
+                    data-category="Facial|Depilación"
+                    data-label="Estética Facial"
+                    data-title="ESTÉTICA FACIAL"
+                    data-description="Limpiezas, hidratación, tratamientos y depilación."
                     onclick="mostrarCategoria(this)">
 
                 <img src="/img/categorias/facial.jpg"
@@ -625,7 +634,10 @@
 
             <button type="button"
                     class="category-card-shalom"
-                    data-category="Mirada, Pestañas y Cejas"
+                    data-category="Cejas y pestañas|Maquillaje"
+                    data-label="Mirada, Pestañas y Maquillaje"
+                    data-title="MIRADA Y MAQUILLAJE"
+                    data-description="Pestañas, cejas y maquillaje profesional."
                     onclick="mostrarCategoria(this)">
 
                 <img src="/img/categorias/mirada.jpg"
@@ -637,10 +649,10 @@
 
                     <span>SHALOM</span>
 
-                    <h3>MIRADA</h3>
+                    <h3>MIRADA Y MAQUILLAJE</h3>
 
                     <p>
-                        Pestañas, cejas y maquillaje de ojos.
+                        Pestañas, cejas y maquillaje profesional.
                     </p>
 
                 </div>
@@ -679,20 +691,21 @@
             </div>
 
             <h2 id="categoria-title">
-                CABELLO
+                TODOS LOS SERVICIOS
             </h2>
 
             <p id="categoria-description">
-                Descubre los servicios disponibles en esta categoría.
+                Descubre todo lo que SHALOM Beauty Salon tiene preparado para ti.
             </p>
 
             <div class="selected-category"
-                 id="selected-category">
+                 id="selected-category"
+                 style="display:none;">
 
                 <i class="bi bi-stars"></i>
 
                 <span id="selected-category-text">
-                    Peluquería y Cabello
+                    Todos los servicios
                 </span>
 
             </div>
@@ -705,13 +718,26 @@
         <div class="services-grid-shalom"
              id="services-grid">
 
-            {% for service in services %}<article class="service-card-shalom" data-category="{{ service.category }}">
+            {% set category_fallback = {
+                'Cabello': '/img/categorias/cabello.jpg',
+                'Color': '/img/categorias/cabello.jpg',
+                'Tratamientos capilares': '/img/categorias/cabello.jpg',
+                'Extensiones': '/img/categorias/cabello.jpg',
+                'Uñas': '/img/categorias/manos-pies.jpg',
+                'Facial': '/img/categorias/facial.jpg',
+                'Depilación': '/img/categorias/facial.jpg',
+                'Cejas y pestañas': '/img/categorias/mirada.jpg',
+                'Maquillaje': '/img/categorias/mirada.jpg'
+            } %}
+            {% for service in services %}{% set fallback_img = category_fallback.get(service.category, '/img/categorias/cabello.jpg') %}{% set service_img = service.image if (service.image and static_asset_exists(service.image)) else fallback_img %}<article class="service-card-shalom" data-category="{{ service.category }}">
 
                 <!-- IMAGEN -->
 
                 <div class="service-card-image">
 
-                    <img src="{{ service.image if service.image else '/img/categorias/cabello.jpg' }}" alt="{{ service.name }}">
+                    <img src="{{ service_img }}" alt="{{ service.name }}"
+                         loading="lazy"
+                         onerror="this.onerror=null;this.src='{{ fallback_img }}'">
 
                     <span class="service-category-label">{{ (service.category) if (service.category != none) else ('Servicio') }}</span>
 
@@ -808,6 +834,21 @@
 
         const categoria = boton.dataset.category;
 
+        const categorias = categoria.split("|").map(function (item) {
+
+            return item.trim();
+
+        });
+
+        const etiqueta = boton.dataset.label || categoria;
+
+        const tituloCategoria =
+            boton.dataset.title || etiqueta.toUpperCase();
+
+        const descripcionCategoria =
+            boton.dataset.description ||
+            "Descubre los servicios disponibles en esta categoría.";
+
         const cards =
             document.querySelectorAll(".service-card-shalom");
 
@@ -853,7 +894,7 @@
             const cardCategory =
                 card.dataset.category;
 
-            if (cardCategory === categoria) {
+            if (categorias.indexOf(cardCategory) !== -1) {
 
                 card.classList.remove("hidden-service");
 
@@ -870,32 +911,13 @@
 
         /* Cambiar encabezado */
 
-        let nombreVisible = categoria;
-
-        if (categoria === "Peluquería y Cabello") {
-            nombreVisible = "CABELLO";
-        }
-
-        if (categoria === "Cuidado de Manos y Pies") {
-            nombreVisible = "MANOS Y PIES";
-        }
-
-        if (categoria === "Estética Facial") {
-            nombreVisible = "ESTÉTICA FACIAL";
-        }
-
-        if (categoria === "Mirada, Pestañas y Cejas") {
-            nombreVisible = "MIRADA";
-        }
-
-
-        titulo.textContent = nombreVisible;
+        titulo.textContent = tituloCategoria;
 
         descripcion.textContent =
-            "Descubre los servicios disponibles en esta categoría.";
+            descripcionCategoria;
 
         selectedCategoryText.textContent =
-            categoria;
+            etiqueta;
 
         selectedCategory.style.display =
             "inline-flex";
@@ -998,52 +1020,21 @@
      * CARGA INICIAL
      * =========================================================
      *
-     * Al entrar mostramos CABELLO primero.
-     * Si no existen servicios de cabello, se muestra el
-     * estado vacío automáticamente.
+     * Al entrar mostramos todo el catálogo. Las tarjetas de
+     * categoría filtran los servicios cuando se seleccionan.
      */
 
     document.addEventListener("DOMContentLoaded", function () {
 
-        const primeraCategoria =
-            document.querySelector(".category-card-shalom.active");
+        document.querySelectorAll(".service-card-shalom")
+            .forEach(function (card) {
 
-        if (primeraCategoria) {
-
-            const categoria =
-                primeraCategoria.dataset.category;
-
-            const cards =
-                document.querySelectorAll(".service-card-shalom");
-
-            const noServices =
-                document.getElementById("no-services");
-
-            let encontrados = 0;
-
-            cards.forEach(function (card) {
-
-                if (card.dataset.category === categoria) {
-
-                    card.classList.remove("hidden-service");
-
-                    encontrados++;
-
-                } else {
-
-                    card.classList.add("hidden-service");
-
-                }
+                card.classList.remove("hidden-service");
 
             });
 
-            if (encontrados === 0) {
-
-                noServices.classList.add("show");
-
-            }
-
-        }
+        document.getElementById("no-services")
+            .classList.remove("show");
 
     });
 
