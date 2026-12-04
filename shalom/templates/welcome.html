@@ -42,7 +42,7 @@ img{max-width:100%}
 .deco-heart{position:absolute;color:var(--pink-light);opacity:.7;z-index:2;pointer-events:none;animation:float 7s ease-in-out infinite}
 
 /* ==================== NAVBAR ==================== */
-.navbar{background:rgba(255,255,255,.9);backdrop-filter:blur(14px);box-shadow:0 4px 24px rgba(201,54,108,.08);border-radius:0 0 30px 30px}
+.navbar{position:relative;z-index:1030;background:rgba(255,255,255,.9);backdrop-filter:blur(14px);box-shadow:0 4px 24px rgba(201,54,108,.08);border-radius:0 0 30px 30px}
 .navbar-inner{display:flex;align-items:center;justify-content:space-between;gap:20px;padding:12px 24px}
 .brand{display:flex;flex-direction:column;line-height:1;color:var(--fuchsia);text-decoration:none}
 .brand .brand-name{font-family:'Playfair Display',serif;font-size:1.9rem;font-weight:700;letter-spacing:.14em;color:var(--fuchsia)}
@@ -80,6 +80,11 @@ img{max-width:100%}
 .notif-item > div{flex:1;min-width:0}
 .notif-item.christmas .notif-icon{background:linear-gradient(135deg,var(--fuchsia),#F7B267)}
 .notif-item.graduation .notif-icon{background:linear-gradient(135deg,#B98A2F,#E8C766)}
+.notif-item.bridal .notif-icon{background:linear-gradient(135deg,var(--pink-dark),var(--pink))}
+.notif-item.look .notif-icon{background:linear-gradient(135deg,#7B4FA0,#C39BDE)}
+.notif-item.glow .notif-icon{background:linear-gradient(135deg,#D99A2B,#F7D08A)}
+.notif-item.nails .notif-icon{background:linear-gradient(135deg,#2F8F82,#7FD8C9)}
+.notif-item.hair .notif-icon{background:linear-gradient(135deg,#A9563C,#E2A06F)}
 .notif-item h6{margin:0 0 2px;font-family:'Playfair Display',serif;font-size:.93rem;font-weight:600;color:var(--pink-dark)}
 .notif-item p{margin:0;color:var(--text-sec);font-size:.73rem;line-height:1.5;font-weight:300}
 .notif-item .notif-pill{display:inline-block;margin-top:6px;padding:3px 9px;border-radius:999px;background:var(--bg-sec);color:var(--fuchsia);font-size:.6rem;font-weight:600;letter-spacing:.05em;text-transform:uppercase}
@@ -88,6 +93,12 @@ img{max-width:100%}
 .notif-foot{padding:11px 14px 14px;border-top:1px solid var(--line);background:#fff;text-align:center}
 .notif-foot a{display:inline-flex;align-items:center;gap:6px;font-size:.76rem;font-weight:600;color:var(--fuchsia)}
 .notif-foot a:hover{gap:9px;color:var(--pink-dark)}
+/* En móvil la campana queda a la izquierda: anclamos el panel al ancho de la barra
+   para que las novedades siempre se abran completas dentro de la pantalla. */
+@media(max-width:575.98px){
+  .t-bell{position:static!important}
+  .t-bell .notif-menu{left:14px!important;right:14px!important;top:100%!important;width:auto;margin-top:6px!important;transform:none!important}
+}
 
 /* ==================== HERO ==================== */
 .hero{position:relative;background:linear-gradient(120deg,var(--bg-main) 0%,var(--bg-sec) 55%,var(--pink-pastel) 100%);padding:90px 0 90px;overflow:hidden}
@@ -172,6 +183,28 @@ img{max-width:100%}
 .promotion-copy .promo-sub{color:var(--text-sec);font-size:.92rem;font-weight:300;margin-bottom:26px}
 .promo-badge{display:inline-block;background:#fff;color:var(--fuchsia);font-size:.8rem;font-weight:600;padding:8px 20px;border-radius:999px;box-shadow:var(--shadow-soft);margin-bottom:16px}
 .promo-bow{position:absolute;bottom:24px;right:46px;font-size:2.6rem;color:var(--fuchsia);opacity:.85;transform:rotate(-12deg);z-index:2;animation:float 6s ease-in-out infinite}
+/* Paquetes de promociones armados con los servicios del salón */
+.promo-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:22px;margin-top:28px}
+@media(max-width:991.98px){.promo-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:575.98px){.promo-grid{grid-template-columns:minmax(0,1fr)}}
+.promo-card{position:relative;display:flex;flex-direction:column;overflow:hidden;border:1px solid var(--line);border-radius:24px;background:#fff;box-shadow:var(--shadow-soft);transition:transform .3s ease,box-shadow .3s ease}
+.promo-card:hover{transform:translateY(-6px);box-shadow:var(--shadow)}
+.promo-card-media{position:relative;height:150px;overflow:hidden;background:var(--pink-pastel)}
+.promo-card-media img{width:100%;height:100%;object-fit:cover;transition:transform .5s ease}
+.promo-card:hover .promo-card-media img{transform:scale(1.06)}
+.promo-card-off{position:absolute;top:12px;left:12px;padding:5px 12px;border-radius:999px;background:linear-gradient(135deg,var(--fuchsia),var(--pink));color:#fff;font-size:.64rem;font-weight:700;letter-spacing:.05em;text-transform:uppercase;box-shadow:0 6px 16px rgba(201,54,108,.28)}
+.promo-card-body{display:flex;flex:1;flex-direction:column;gap:8px;padding:18px}
+.promo-card-body h3{font-size:1.15rem;font-weight:600;color:var(--pink-dark);line-height:1.2}
+.promo-card-body p{margin:0;color:var(--text-sec);font-size:.78rem;line-height:1.55;font-weight:300}
+.promo-card-services{display:flex;flex-wrap:wrap;gap:6px;margin:2px 0 0;padding:0;list-style:none}
+.promo-card-services li{padding:4px 10px;border-radius:999px;background:var(--bg-sec);color:var(--pink-dark);font-size:.62rem;font-weight:600}
+.promo-card-foot{display:flex;align-items:flex-end;justify-content:space-between;gap:10px;margin-top:auto;padding-top:10px;border-top:1px dashed var(--line)}
+.promo-card-price{display:flex;flex-direction:column;line-height:1.15}
+.promo-card-price small{color:var(--text-sec);font-size:.6rem;font-weight:600;letter-spacing:.08em;text-transform:uppercase}
+.promo-card-price strong{font-family:'Playfair Display',serif;font-size:1.05rem;color:var(--pink-dark)}
+.promo-card-price s{color:#B9A7B2;font-size:.68rem;font-weight:400}
+.promo-card-link{display:inline-flex;align-items:center;gap:6px;padding:9px 16px;border-radius:999px;background:linear-gradient(135deg,var(--fuchsia),var(--pink));color:#fff;font-size:.72rem;font-weight:600;white-space:nowrap;box-shadow:0 6px 16px rgba(233,79,135,.25);transition:.3s ease}
+.promo-card-link:hover{color:#fff;transform:translateY(-1px);box-shadow:0 10px 22px rgba(233,79,135,.35)}
 
 /* ==================== ABOUT ==================== */
 .about .about-copy .script{font-family:'Parisienne',cursive;font-size:1.9rem;color:var(--pink)}
@@ -296,12 +329,12 @@ img{max-width:100%}
     <div class="nav-tools">
       <a class="nav-icon t-nav-icon" href="#servicios" aria-label="Buscar"><i class="bi bi-search"></i></a>
       <div class="position-relative t-bell dropdown">
-        <button class="nav-icon" type="button" data-bs-toggle="dropdown" data-bs-auto-close="outside" aria-expanded="false" aria-label="Ver notificaciones y promociones"><i class="bi bi-bell"></i><span class="badge">2</span></button>
+        <button class="nav-icon" type="button" data-bs-toggle="dropdown" data-bs-auto-close="outside" aria-expanded="false" aria-label="Ver notificaciones y promociones"><i class="bi bi-bell"></i><span class="badge">7</span></button>
         <div class="dropdown-menu dropdown-menu-end notif-menu">
           <div class="notif-head">
             <span class="notif-script">Novedades</span>
             <strong>Promociones SHALOM</strong>
-            <small><i class="bi bi-snow2 me-1"></i> Temporada navideña y graduaciones</small>
+            <small><i class="bi bi-stars me-1"></i> Paquetes con hasta 10% de descuento</small>
           </div>
           <div class="notif-list">
             <a class="notif-item christmas" href="#promociones">
@@ -313,12 +346,52 @@ img{max-width:100%}
               </div>
               <span class="notif-dot"></span>
             </a>
+            <a class="notif-item bridal" href="#promociones">
+              <span class="notif-icon"><i class="bi bi-gem"></i></span>
+              <div>
+                <h6>Ritual Novia SHALOM</h6>
+                <p>Peinado de novia, maquillaje profesional y manicura spa con 10% menos.</p>
+                <span class="notif-pill">Novias</span>
+              </div>
+            </a>
             <a class="notif-item graduation" href="#promociones">
               <span class="notif-icon"><i class="bi bi-mortarboard-fill"></i></span>
               <div>
                 <h6>Combo Graduación</h6>
-                <p>Peinado, maquillaje y manicura para tu gran día. Reserva con anticipación.</p>
+                <p>Peinado de quinceañera, maquillaje de noche y manicura semipermanente.</p>
                 <span class="notif-pill">Nuevo</span>
+              </div>
+            </a>
+            <a class="notif-item look" href="#promociones">
+              <span class="notif-icon"><i class="bi bi-eye-fill"></i></span>
+              <div>
+                <h6>Mirada de impacto</h6>
+                <p>Pestañas pelo a pelo y diseño de cejas con hilo para una mirada perfecta.</p>
+                <span class="notif-pill">Cejas y pestañas</span>
+              </div>
+            </a>
+            <a class="notif-item glow" href="#promociones">
+              <span class="notif-icon"><i class="bi bi-brightness-high-fill"></i></span>
+              <div>
+                <h6>Glow facial</h6>
+                <p>Limpieza facial profunda y mascarilla de oro para una piel luminosa.</p>
+                <span class="notif-pill">Facial</span>
+              </div>
+            </a>
+            <a class="notif-item nails" href="#promociones">
+              <span class="notif-icon"><i class="bi bi-hand-index-thumb-fill"></i></span>
+              <div>
+                <h6>Manos y pies consentidos</h6>
+                <p>Manicura rusa y pedicura spa con un acabado impecable y duradero.</p>
+                <span class="notif-pill">Uñas</span>
+              </div>
+            </a>
+            <a class="notif-item hair" href="#promociones">
+              <span class="notif-icon"><i class="bi bi-palette-fill"></i></span>
+              <div>
+                <h6>Cabello radiante</h6>
+                <p>Balayage e hidratación profunda para un color lleno de luz y movimiento.</p>
+                <span class="notif-pill">Color</span>
               </div>
             </a>
           </div>
@@ -527,6 +600,155 @@ img{max-width:100%}
         <p class="promo-sub">Ritual navideño con 20% de descuento y combo de graduación con peinado, maquillaje y manicura. Reserva tu cupo y brilla en tu gran día.</p>
         <a class="btn btn-primary-hero" href="#contacto"><i class="bi bi-gift-fill"></i> Reservar promoción <i class="bi bi-arrow-right"></i></a>
       </div>
+    </div>
+
+    <div class="heading fade-up" style="margin:54px 0 28px">
+      <span class="script">Más para consentirte</span>
+      <h2>Paquetes con 10% de descuento</h2>
+      <div class="heading-divider"><i class="bi bi-flower2"></i></div>
+      <p>Combina tus servicios favoritos y ahorra en cada visita.</p>
+    </div>
+
+    <div class="promo-grid">
+      <article class="promo-card fade-up">
+        <div class="promo-card-media">
+          <img src="/img/servicios/peinado-novia.jpg" alt="Peinado de novia SHALOM" loading="lazy">
+          <span class="promo-card-off">10% OFF</span>
+        </div>
+        <div class="promo-card-body">
+          <h3>Ritual Novia SHALOM</h3>
+          <p>Tu gran día con un look completo, romántico y a tu medida.</p>
+          <ul class="promo-card-services">
+            <li>Peinado de novia</li>
+            <li>Maquillaje de novias</li>
+            <li>Manicura spa</li>
+          </ul>
+          <div class="promo-card-foot">
+            <div class="promo-card-price">
+              <small>Paquete desde</small>
+              <strong>$256.500</strong>
+              <s>$285.000</s>
+            </div>
+            <a class="promo-card-link" href="#contacto">Reservar <i class="bi bi-arrow-right"></i></a>
+          </div>
+        </div>
+      </article>
+
+      <article class="promo-card fade-up">
+        <div class="promo-card-media">
+          <img src="/img/servicios/peinado-quinceanera.jpg" alt="Combo de graduación SHALOM" loading="lazy">
+          <span class="promo-card-off">10% OFF</span>
+        </div>
+        <div class="promo-card-body">
+          <h3>Combo Graduación</h3>
+          <p>Peinado, maquillaje y uñas listos para celebrar tu logro.</p>
+          <ul class="promo-card-services">
+            <li>Peinado quinceañera</li>
+            <li>Maquillaje de noche</li>
+            <li>Manicura semipermanente</li>
+          </ul>
+          <div class="promo-card-foot">
+            <div class="promo-card-price">
+              <small>Paquete desde</small>
+              <strong>$180.000</strong>
+              <s>$200.000</s>
+            </div>
+            <a class="promo-card-link" href="#contacto">Reservar <i class="bi bi-arrow-right"></i></a>
+          </div>
+        </div>
+      </article>
+
+      <article class="promo-card fade-up">
+        <div class="promo-card-media">
+          <img src="/img/categorias/mirada.jpg" alt="Promoción de cejas y pestañas SHALOM" loading="lazy">
+          <span class="promo-card-off">10% OFF</span>
+        </div>
+        <div class="promo-card-body">
+          <h3>Mirada de impacto</h3>
+          <p>Realza tus ojos con un acabado natural y duradero.</p>
+          <ul class="promo-card-services">
+            <li>Pestañas pelo a pelo</li>
+            <li>Diseño de cejas con hilo</li>
+          </ul>
+          <div class="promo-card-foot">
+            <div class="promo-card-price">
+              <small>Paquete desde</small>
+              <strong>$130.500</strong>
+              <s>$145.000</s>
+            </div>
+            <a class="promo-card-link" href="#contacto">Reservar <i class="bi bi-arrow-right"></i></a>
+          </div>
+        </div>
+      </article>
+
+      <article class="promo-card fade-up">
+        <div class="promo-card-media">
+          <img src="/img/categorias/facial.jpg" alt="Promoción facial SHALOM" loading="lazy">
+          <span class="promo-card-off">10% OFF</span>
+        </div>
+        <div class="promo-card-body">
+          <h3>Glow facial</h3>
+          <p>Una piel luminosa, hidratada y lista para brillar.</p>
+          <ul class="promo-card-services">
+            <li>Limpieza facial profunda</li>
+            <li>Mascarilla de oro</li>
+          </ul>
+          <div class="promo-card-foot">
+            <div class="promo-card-price">
+              <small>Paquete desde</small>
+              <strong>$148.500</strong>
+              <s>$165.000</s>
+            </div>
+            <a class="promo-card-link" href="#contacto">Reservar <i class="bi bi-arrow-right"></i></a>
+          </div>
+        </div>
+      </article>
+
+      <article class="promo-card fade-up">
+        <div class="promo-card-media">
+          <img src="/img/categorias/manos-pies.jpg" alt="Promoción de manicura y pedicura SHALOM" loading="lazy">
+          <span class="promo-card-off">10% OFF</span>
+        </div>
+        <div class="promo-card-body">
+          <h3>Manos y pies consentidos</h3>
+          <p>El cuidado completo que tus manos y pies merecen.</p>
+          <ul class="promo-card-services">
+            <li>Manicura rusa</li>
+            <li>Pedicura spa</li>
+          </ul>
+          <div class="promo-card-foot">
+            <div class="promo-card-price">
+              <small>Paquete desde</small>
+              <strong>$112.500</strong>
+              <s>$125.000</s>
+            </div>
+            <a class="promo-card-link" href="#contacto">Reservar <i class="bi bi-arrow-right"></i></a>
+          </div>
+        </div>
+      </article>
+
+      <article class="promo-card fade-up">
+        <div class="promo-card-media">
+          <img src="/img/servicios/balayage.jpg" alt="Promoción de color y hidratación SHALOM" loading="lazy">
+          <span class="promo-card-off">10% OFF</span>
+        </div>
+        <div class="promo-card-body">
+          <h3>Cabello radiante</h3>
+          <p>Color con dimensión y un extra de nutrición para tu cabello.</p>
+          <ul class="promo-card-services">
+            <li>Balayage</li>
+            <li>Hidratación profunda</li>
+          </ul>
+          <div class="promo-card-foot">
+            <div class="promo-card-price">
+              <small>Paquete desde</small>
+              <strong>$211.500</strong>
+              <s>$235.000</s>
+            </div>
+            <a class="promo-card-link" href="#contacto">Reservar <i class="bi bi-arrow-right"></i></a>
+          </div>
+        </div>
+      </article>
     </div>
   </div>
 </section>
