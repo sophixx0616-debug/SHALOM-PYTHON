@@ -98,6 +98,40 @@ main.py-4 { padding-top: 1.5rem !important; padding-bottom: 2.5rem !important; }
 }
 .nav-register:hover { background: var(--pink-dark); color: #fff !important; }
 
+/* Menú de gestión del administrador */
+.shalom-nav .dropdown-menu {
+    margin-top: 8px;
+    padding: 8px;
+    min-width: 220px;
+    border: 1px solid var(--pink-pastel);
+    border-radius: 16px;
+    box-shadow: var(--shadow-soft);
+}
+.shalom-nav .dropdown-item {
+    display: flex;
+    align-items: center;
+    gap: 9px;
+    padding: 9px 12px;
+    border-radius: 10px;
+    font-family: var(--font-body);
+    font-size: .84rem;
+    font-weight: 500;
+    color: var(--text-sec);
+}
+.shalom-nav .dropdown-item i { color: var(--pink); font-size: .95rem; }
+.shalom-nav .dropdown-item:hover,
+.shalom-nav .dropdown-item:focus { background: var(--pink-pastel); color: var(--pink-dark); }
+.shalom-nav .dropdown-item:hover i,
+.shalom-nav .dropdown-item:focus i { color: var(--pink-dark); }
+.shalom-nav .dropdown-item.active { background: linear-gradient(135deg, var(--fuchsia), var(--pink)); color: #fff; }
+.shalom-nav .dropdown-item.active i { color: #fff; }
+.shalom-nav .nav-link.dropdown-toggle::after { margin-left: 2px; font-size: .72rem; vertical-align: middle; }
+
+/* En el menú móvil el desplegable se muestra dentro de la lista */
+@media (max-width: 1199.98px) {
+    .shalom-nav .dropdown-menu { width: 100%; margin: 4px 0 6px; box-shadow: none; background: var(--bg-sec); }
+}
+
 /* Active pill for nav */
 .nav-pill a.active,
 .nav-link.active {

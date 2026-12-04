@@ -1,45 +1,46 @@
 <nav class="navbar navbar-expand-xl shalom-nav">
     <div class="container">
         <a class="navbar-brand" href="/">SHALOM <i class="bi bi-gem brand-icon"></i></a>
-        <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav" aria-label="Abrir menú">
+        <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav" aria-controls="navbarNav" aria-expanded="false" aria-label="Abrir menú">
             <i class="bi bi-list fs-2"></i>
         </button>
         <div class="collapse navbar-collapse" id="navbarNav">
             <ul class="navbar-nav ms-auto align-items-lg-center nav-pill">
+                {% set path = request.path %}
                 {% if current_user.is_authenticated %}
                 <li class="nav-item">
-                    <a class="nav-link" href="/dashboard"><i class="bi bi-grid-1x2-fill"></i> Panel</a>
+                    <a class="nav-link{% if path == '/dashboard' %} active{% endif %}" href="/dashboard"><i class="bi bi-grid-1x2-fill"></i> Panel</a>
                 </li>
                 <li class="nav-item">
-                    <a class="nav-link" href="/appointments"><i class="bi bi-calendar2-heart-fill"></i> Citas</a>
+                    <a class="nav-link{% if path.startswith('/appointments') %} active{% endif %}" href="/appointments"><i class="bi bi-calendar2-heart-fill"></i> Citas</a>
                 </li>
                 <li class="nav-item">
-                    <a class="nav-link" href="/mi-tarjeta"><i class="bi bi-person-vcard-fill"></i> Mi tarjeta</a>
+                    <a class="nav-link{% if path == '/mi-tarjeta' %} active{% endif %}" href="/mi-tarjeta"><i class="bi bi-person-vcard-fill"></i> Mi tarjeta</a>
                 </li>
                 <li class="nav-item">
-                    <a class="nav-link" href="/services"><i class="bi bi-stars"></i> Servicios</a>
+                    <a class="nav-link{% if path.startswith('/services') %} active{% endif %}" href="/services"><i class="bi bi-stars"></i> Servicios</a>
                 </li>
                 <li class="nav-item">
-                    <a class="nav-link" href="/specialists"><i class="bi bi-person-hearts"></i> Especialistas</a>
+                    <a class="nav-link{% if path.startswith('/specialists') %} active{% endif %}" href="/specialists"><i class="bi bi-person-hearts"></i> Especialistas</a>
                 </li>
                 {% endif %}
                 {% if is_admin %}
-                <li class="nav-item">
-                    <a class="nav-link" href="/preentrevistas"><i class="bi bi-person-lines-fill"></i> Pre-entrevistas</a>
-                </li>
-                <li class="nav-item">
-                    <a class="nav-link" href="/fidelizacion"><i class="bi bi-award-fill"></i> Fidelización</a>
-                </li>
-                <li class="nav-item">
-                    <a class="nav-link" href="/inventory"><i class="bi bi-box-seam-fill"></i> Inventario</a>
-                </li>
-                <li class="nav-item">
-                    <a class="nav-link" href="/users"><i class="bi bi-people-fill"></i> Usuarios</a>
+                {% set admin_section = path.startswith('/preentrevistas') or path.startswith('/fidelizacion') or path.startswith('/inventory') or path.startswith('/users') %}
+                <li class="nav-item dropdown">
+                    <a class="nav-link dropdown-toggle{% if admin_section %} active{% endif %}" href="#" role="button" data-bs-toggle="dropdown" aria-expanded="false">
+                        <i class="bi bi-sliders2"></i> Gestión
+                    </a>
+                    <ul class="dropdown-menu">
+                        <li><a class="dropdown-item{% if path.startswith('/preentrevistas') %} active{% endif %}" href="/preentrevistas"><i class="bi bi-person-lines-fill"></i> Pre-entrevistas</a></li>
+                        <li><a class="dropdown-item{% if path.startswith('/fidelizacion') %} active{% endif %}" href="/fidelizacion"><i class="bi bi-award-fill"></i> Fidelización</a></li>
+                        <li><a class="dropdown-item{% if path.startswith('/inventory') %} active{% endif %}" href="/inventory"><i class="bi bi-box-seam-fill"></i> Inventario</a></li>
+                        <li><a class="dropdown-item{% if path.startswith('/users') %} active{% endif %}" href="/users"><i class="bi bi-people-fill"></i> Usuarios</a></li>
+                    </ul>
                 </li>
                 {% endif %}
                 {% if current_user.is_authenticated %}
                 <li class="nav-item">
-                    <a class="nav-link" href="/profile"><i class="bi bi-person-circle"></i> Mi perfil</a>
+                    <a class="nav-link{% if path.startswith('/profile') %} active{% endif %}" href="/profile"><i class="bi bi-person-circle"></i> Mi perfil</a>
                 </li>
                 <li class="nav-item">
                     <form action="/logout" method="post">
